@@ -34,7 +34,7 @@ jobs:
           cp -f index.html www/index.html
           npm init -y
           npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-          npx cap init "Mysha studio" "com.myshastudio.myshastudio" --web-dir www
+          npx cap init "Siap bos" "com.siapbos.siapbos" --web-dir www
           npx cap add android
           if [ -f "app-icon.png" ] && [ -s "app-icon.png" ]; then
             for dir in android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi; do
@@ -57,7 +57,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: Mysha studio APK v1.0.${{ github.run_number }}
+          name: Siap bos APK v1.0.${{ github.run_number }}
           files: android/app/build/outputs/apk/debug/app-debug.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
