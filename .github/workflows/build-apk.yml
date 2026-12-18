@@ -1,0 +1,63 @@
+name: Build Android APK
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Capacitor Android & Ikon
+        run: |
+          mkdir -p www
+          cp -f index.html www/index.html
+          npm init -y
+          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init "Mysha studio" "com.myshastudio.myshastudio" --web-dir www
+          npx cap add android
+          if [ -f "app-icon.png" ] && [ -s "app-icon.png" ]; then
+            for dir in android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi; do
+              if [ -d "$dir" ]; then
+                cp -f app-icon.png "$dir/ic_launcher.png" || true
+                cp -f app-icon.png "$dir/ic_launcher_round.png" || true
+                cp -f app-icon.png "$dir/ic_launcher_foreground.png" || true
+              fi
+            done
+          fi
+          npx cap sync android
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Publish APK Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Mysha studio APK v1.0.${{ github.run_number }}
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
