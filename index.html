@@ -6,8 +6,8 @@
   <title>Aku Lapor Bos - Sistem Administrasi Dana BOS</title>
 
   <!-- PWA Manifest (Data URI 1 File) -->
-  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Aku%20Lapor%20Bos%20-%20Sistem%20Administrasi%20Dana%20BOS%22%2C%22short_name%22%3A%22Aku%20Lapor%20Bos%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230D8A8A%22%2C%22theme_color%22%3A%22%230D8A8A%22%7D" />
-  <meta name="theme-color" content="#0D8A8A" />
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Aku%20Lapor%20Bos%20-%20Sistem%20Administrasi%20Dana%20BOS%22%2C%22short_name%22%3A%22Aku%20Lapor%20Bos%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230284C7%22%2C%22theme_color%22%3A%22%230284C7%22%7D" />
+  <meta name="theme-color" content="#0284C7" />
 
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,13 +26,13 @@
           },
           colors: {
             tealbrand: {
-              50: '#E6F4F4',
-              100: '#CCE9E9',
-              500: '#0D9488',
-              600: '#0D8A8A',
-              700: '#0B6E6E',
-              800: '#095858',
-              900: '#063F3F',
+              50: '#F0F9FF',
+              100: '#E0F2FE',
+              500: '#0EA5E9',
+              600: '#0284C7',
+              700: '#0369A1',
+              800: '#075985',
+              900: '#0C4A6E',
             }
           }
         }
@@ -89,11 +89,16 @@
   <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-tealbrand-700 via-tealbrand-600 to-tealbrand-900">
     <div class="w-full max-w-md glass-card rounded-2xl shadow-2xl border border-white/30 overflow-hidden">
       <div class="bg-tealbrand-600 px-6 py-7 text-white text-center relative">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white/15 backdrop-blur mb-3 shadow-inner">
-          <i data-lucide="landmark" class="w-8 h-8 text-white"></i>
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white shadow-lg mb-3 p-1.5">
+          <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo BOS">
+            <rect width="64" height="64" rx="14" fill="#0284C7"/>
+            <path d="M12 24L32 13L52 24L32 35L12 24Z" fill="#FFFFFF"/>
+            <path d="M20 29V39C20 42.5 25.5 46 32 46C38.5 46 44 42.5 44 39V29L32 35.5L20 29Z" fill="#E0F2FE"/>
+            <text x="32" y="57" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="800" letter-spacing="1.5">BOS</text>
+          </svg>
         </div>
         <h1 class="text-2xl font-extrabold tracking-tight">Aku Lapor Bos</h1>
-        <p class="text-xs text-teal-100 mt-1">Sistem Administrasi Dana BOS • v2.3.0</p>
+        <p class="text-xs text-sky-100 mt-1">Sistem Administrasi Dana BOS • v2.3.0</p>
         <div id="login-preview-badge" class="hidden mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-amber-950 text-[11px] font-bold">
           <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i> MODE PREVIEW (Data Sementara)
         </div>
@@ -125,7 +130,11 @@
             <div class="relative">
               <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
               <input id="login-password" type="password" required placeholder="Masukkan password"
-                class="w-full pl-9 pr-3 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand-500" />
+                class="w-full pl-9 pr-10 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand-500" />
+              <button id="btn-toggle-password" type="button" title="Lihat/Sembunyikan Password"
+                class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-tealbrand-600 transition-colors">
+                <i id="icon-toggle-password" data-lucide="eye" class="w-4 h-4"></i>
+              </button>
             </div>
           </div>
 
@@ -161,12 +170,17 @@
         <!-- Brand Header -->
         <div class="h-16 px-5 flex items-center justify-between border-b border-white/15 shrink-0">
           <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
-              <i data-lucide="landmark" class="w-5 h-5 text-white"></i>
+            <div class="w-9 h-9 rounded-xl bg-white shadow-sm flex items-center justify-center p-0.5 shrink-0">
+              <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo BOS">
+                <rect width="64" height="64" rx="14" fill="#0284C7"/>
+                <path d="M12 24L32 13L52 24L32 35L12 24Z" fill="#FFFFFF"/>
+                <path d="M20 29V39C20 42.5 25.5 46 32 46C38.5 46 44 42.5 44 39V29L32 35.5L20 29Z" fill="#E0F2FE"/>
+                <text x="32" y="57" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="800" letter-spacing="1.5">BOS</text>
+              </svg>
             </div>
             <div>
               <div class="font-extrabold text-base leading-none tracking-tight">Aku Lapor Bos</div>
-              <div class="text-[10px] text-teal-100 mt-0.5">Administrasi Dana BOS</div>
+              <div class="text-[10px] text-sky-100 mt-0.5">Administrasi Dana BOS</div>
             </div>
           </div>
           <button id="btn-close-sidebar" class="md:hidden p-1.5 rounded-lg hover:bg-white/15">
@@ -177,54 +191,76 @@
         <!-- Menu Items -->
         <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1 text-sm font-medium">
           <button data-nav="dashboard" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all">
-            <i data-lucide="home" class="w-4 h-4 shrink-0"></i>
+            <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center shrink-0 shadow-xs">
+              <i data-lucide="home" class="w-4 h-4"></i>
+            </span>
             <span>Dashboard</span>
           </button>
           <button data-nav="profil" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all">
-            <i data-lucide="school" class="w-4 h-4 shrink-0"></i>
+            <span class="w-7 h-7 rounded-lg bg-violet-100 text-violet-600 flex items-center justify-center shrink-0 shadow-xs">
+              <i data-lucide="school" class="w-4 h-4"></i>
+            </span>
             <span>Profil Sekolah</span>
           </button>
           <button data-nav="import" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all">
-            <i data-lucide="file-up" class="w-4 h-4 shrink-0"></i>
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 shadow-xs">
+              <i data-lucide="file-up" class="w-4 h-4"></i>
+            </span>
             <span>Import ARKAS</span>
           </button>
           <button data-nav="transaksi" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all">
-            <i data-lucide="receipt" class="w-4 h-4 shrink-0"></i>
+            <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 shadow-xs">
+              <i data-lucide="receipt" class="w-4 h-4"></i>
+            </span>
             <span>Daftar Transaksi</span>
           </button>
           <button data-nav="arsip" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all">
-            <i data-lucide="archive" class="w-4 h-4 shrink-0"></i>
+            <span class="w-7 h-7 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center shrink-0 shadow-xs">
+              <i data-lucide="archive" class="w-4 h-4"></i>
+            </span>
             <span>Arsip BOS</span>
           </button>
 
           <!-- Dropdown Pengaturan -->
           <div class="pt-1">
-            <button id="btn-toggle-pengaturan" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-teal-50 hover:bg-white/10 transition-all">
+            <button id="btn-toggle-pengaturan" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sky-50 hover:bg-white/10 transition-all">
               <span class="flex items-center gap-3">
-                <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+                <span class="w-7 h-7 rounded-lg bg-fuchsia-100 text-fuchsia-600 flex items-center justify-center shrink-0 shadow-xs">
+                  <i data-lucide="settings" class="w-4 h-4"></i>
+                </span>
                 <span>Pengaturan</span>
               </span>
               <i id="icon-chevron-pengaturan" data-lucide="chevron-down" class="w-4 h-4 transition-transform"></i>
             </button>
             <div id="submenu-pengaturan" class="mt-1 ml-4 pl-3 border-l border-white/20 space-y-1">
               <button data-nav="penyedia" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs transition-all">
-                <i data-lucide="store" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="w-6 h-6 rounded-md bg-cyan-100 text-cyan-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="store" class="w-3.5 h-3.5"></i>
+                </span>
                 <span>Penyedia</span>
               </button>
               <button data-nav="honor" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs transition-all">
-                <i data-lucide="users" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="w-6 h-6 rounded-md bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="users" class="w-3.5 h-3.5"></i>
+                </span>
                 <span>Penerima Honor</span>
               </button>
               <button data-nav="kop" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs transition-all">
-                <i data-lucide="file-text" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="w-6 h-6 rounded-md bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                </span>
                 <span>Pengaturan Kop</span>
               </button>
               <button data-nav="operator" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs transition-all">
-                <i data-lucide="user-cog" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="w-6 h-6 rounded-md bg-lime-100 text-lime-700 flex items-center justify-center shrink-0">
+                  <i data-lucide="user-cog" class="w-3.5 h-3.5"></i>
+                </span>
                 <span>Akun Operator</span>
               </button>
               <button data-nav="pembaruan" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs transition-all">
-                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="w-6 h-6 rounded-md bg-teal-100 text-teal-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                </span>
                 <span>Cek Pembaruan</span>
               </button>
             </div>
@@ -233,10 +269,10 @@
       </div>
 
       <!-- Footer Info -->
-      <div class="p-4 border-t border-white/15 text-[11px] text-teal-100/90 space-y-2 shrink-0">
+      <div class="p-4 border-t border-white/15 text-[11px] text-sky-100/90 space-y-2 shrink-0">
         <div>
           <div class="font-bold text-white">Aku Lapor Bos v2.3.0</div>
-          <div id="sidebar-user-info" class="truncate text-teal-100">Admin</div>
+          <div id="sidebar-user-info" class="truncate text-sky-100">Admin</div>
         </div>
         <button id="btn-logout-sidebar" class="w-full py-2 px-3 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold flex items-center justify-center gap-2 transition-all">
           <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Keluar
@@ -533,6 +569,16 @@
       inputLoginId.placeholder = 'operator';
     });
 
+    // Toggle Lihat / Sembunyikan Password pada Login
+    document.getElementById('btn-toggle-password').addEventListener('click', () => {
+      const passInput = document.getElementById('login-password');
+      const icon = document.getElementById('icon-toggle-password');
+      const isHidden = passInput.type === 'password';
+      passInput.type = isHidden ? 'text' : 'password';
+      icon.setAttribute('data-lucide', isHidden ? 'eye-off' : 'eye');
+      lucide.createIcons();
+    });
+
     document.getElementById('form-login').addEventListener('submit', async (e) => {
       e.preventDefault();
       const idVal = inputLoginId.value.trim();
@@ -635,7 +681,7 @@
         const active = btn.dataset.nav === route;
         btn.className = active
           ? 'nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-white text-tealbrand-700 font-bold shadow-sm transition-all'
-          : 'nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-teal-50 hover:bg-white/10 transition-all';
+          : 'nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sky-50 hover:bg-white/10 transition-all';
       });
 
       const container = document.getElementById('main-content');
@@ -669,9 +715,9 @@
           <!-- Hero Welcome -->
           <div class="bg-gradient-to-r from-tealbrand-700 to-tealbrand-500 rounded-2xl p-6 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <div class="text-xs text-teal-100 font-semibold">Selamat Datang di Aku Lapor Bos • TA ${escapeHtml(state.tahunAnggaran)}</div>
+              <div class="text-xs text-sky-100 font-semibold">Selamat Datang di Aku Lapor Bos • TA ${escapeHtml(state.tahunAnggaran)}</div>
               <h3 class="text-xl md:text-2xl font-extrabold mt-1">${escapeHtml(state.profil.namaSekolah || 'Belum Diatur — Silakan isi Profil Sekolah')}</h3>
-              <p class="text-xs text-teal-100 mt-1">NPSN: ${escapeHtml(state.profil.npsn || '-')} • Bendahara: ${escapeHtml(state.profil.bendahara || '-')}</p>
+              <p class="text-xs text-sky-100 mt-1">NPSN: ${escapeHtml(state.profil.npsn || '-')} • Bendahara: ${escapeHtml(state.profil.bendahara || '-')}</p>
             </div>
             <div class="flex gap-2">
               <button onclick="window.__nav('import')" class="px-4 py-2.5 bg-white/15 hover:bg-white/25 text-white rounded-xl text-xs font-bold flex items-center gap-2 transition-all">
