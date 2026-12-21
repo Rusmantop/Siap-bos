@@ -1,63 +1,229 @@
-name: Build Android APK
+name: Build HTML ke APK (Full Fitur)
+
 on:
   push:
-    branches: [ main, master ]
-    paths:
-      - '.github/workflows/build-apk.yml'
+    branches: [main, master]
   workflow_dispatch:
-concurrency:
-  group: build-apk-${{ github.ref }}
-  cancel-in-progress: true
-permissions:
-  contents: write
+
+env:
+  APP_NAME: "Siap Bos"
+  APP_ID: "com.siap.bos.app"
+  APK_FILENAME: "Siap-Bos.apk"
+
 jobs:
-  build-apk:
+  build-android:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
     steps:
-      - name: Checkout Repository
+      - name: 1. Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 20
+      - name: 2. Setup Node.js, Java (JDK 21) & Python
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-
-      - name: Setup Java 17 (Temurin)
-        uses: actions/setup-java@v4
+          node-version: "22"
+      - uses: actions/setup-java@v5
         with:
-          distribution: 'temurin'
-          java-version: '17'
+          distribution: "temurin"
+          java-version: "21"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
 
-      - name: Setup Capacitor Android & Ikon
+      - name: 2b. Cache Gradle & Android Dependencies
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+
+      - name: 3. Install Capacitor & Asset Generator
+        run: |
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install -D @capacitor/assets
+          pip install pillow
+
+      - name: 4. Siapkan folder www & Inisialisasi Capacitor
         run: |
           mkdir -p www
-          cp -f index.html www/index.html
-          npm init -y
-          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-          npx cap init "Siap Bos" "com.myshastudio.siapbos" --web-dir www
-          npx cap add android
-          if [ -f "app-icon.png" ] && [ -s "app-icon.png" ]; then
-            for dir in android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi; do
-              if [ -d "$dir" ]; then
-                cp -f app-icon.png "$dir/ic_launcher.png" || true
-                cp -f app-icon.png "$dir/ic_launcher_round.png" || true
-                cp -f app-icon.png "$dir/ic_launcher_foreground.png" || true
-              fi
-            done
+          if [ ! -f "www/index.html" ] && [ -f "index.html" ]; then
+            cp index.html www/index.html
           fi
-          npx cap sync android
+          if [ ! -f "capacitor.config.json" ] && [ ! -f "capacitor.config.ts" ]; then
+            npx cap init "$APP_NAME" "$APP_ID" --web-dir www
+          fi
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
 
-      - name: Build Debug APK
+      - name: 5. Buat / Pasang Ikon Keren (1024x1024) & Generate Android Assets
         run: |
+          mkdir -p assets www
+          if [ -f "www/icon.png" ]; then
+            cp www/icon.png assets/icon.png
+          elif [ -f "icon.png" ]; then
+            cp icon.png assets/icon.png
+          else
+            cat <<'PY' > /tmp/make_icon.py
+          from PIL import Image, ImageDraw
+
+          size = 1024
+          img = Image.new("RGBA", (size, size), (15, 23, 42, 255))
+          draw = ImageDraw.Draw(img)
+
+          for y in range(size):
+              t = y / (size - 1)
+              r = int(14 * (1 - t) + 79 * t)
+              g = int(165 * (1 - t) + 70 * t)
+              b = int(233 * (1 - t) + 229 * t)
+              draw.line([(0, y), (size, y)], fill=(r, g, b, 255))
+
+          pad = 84
+          draw.rounded_rectangle(
+              [pad, pad, size - pad, size - pad],
+              radius=220,
+              outline=(255, 255, 255, 90),
+              width=10,
+          )
+
+          left, top, right, bottom = 240, 310, 784, 730
+          mid = (left + right) // 2
+          draw.rounded_rectangle([left, top, right, bottom], radius=44, fill=(255, 255, 255, 245))
+          draw.line([(mid, top + 36), (mid, bottom - 36)], fill=(30, 64, 175, 255), width=10)
+
+          for offset in (90, 165, 240):
+              draw.rounded_rectangle([left + 58, top + offset, mid - 46, top + offset + 26], radius=13, fill=(148, 163, 184, 255))
+              draw.rounded_rectangle([mid + 46, top + offset, right - 58, top + offset + 26], radius=13, fill=(148, 163, 184, 255))
+
+          bx, by, br = right - 36, top + 24, 96
+          draw.ellipse([bx - br, by - br, bx + br, by + br], fill=(16, 185, 129, 255), outline=(255, 255, 255, 255), width=10)
+          draw.line([(bx - 36, by + 4), (bx - 8, by + 34), (bx + 44, by - 32)], fill=(255, 255, 255, 255), width=18)
+
+          img.save("assets/icon.png")
+          PY
+            python3 /tmp/make_icon.py
+          fi
+          cp assets/icon.png assets/splash.png
+          npx capacitor-assets generate --android || true
+
+      - name: 6. Update Nama Aplikasi & AndroidManifest.xml (Aman dengan Python)
+        run: |
+          cat <<'PY' > /tmp/update_manifest.py
+          import os
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          app_name = os.environ["APP_NAME"]
+          android_ns = "http://schemas.android.com/apk/res/android"
+          ET.register_namespace("android", android_ns)
+
+          strings_path = Path("android/app/src/main/res/values/strings.xml")
+          if strings_path.exists():
+              s_tree = ET.parse(strings_path)
+              s_root = s_tree.getroot()
+              found = False
+              for item in s_root.findall("string"):
+                  if item.attrib.get("name") in ("app_name", "title_activity_main"):
+                      item.text = app_name
+                      found = True
+              if not found:
+                  el = ET.Element("string", {"name": "app_name"})
+                  el.text = app_name
+                  s_root.append(el)
+              s_tree.write(strings_path, encoding="utf-8", xml_declaration=True)
+
+          manifest_path = Path("android/app/src/main/AndroidManifest.xml")
+          tree = ET.parse(manifest_path)
+          root = tree.getroot()
+          ns = f"{{{android_ns}}}"
+
+          permissions = [
+              "android.permission.INTERNET",
+              "android.permission.ACCESS_NETWORK_STATE",
+              "android.permission.CAMERA",
+              "android.permission.RECORD_AUDIO",
+              "android.permission.MODIFY_AUDIO_SETTINGS",
+              "android.permission.ACCESS_FINE_LOCATION",
+              "android.permission.ACCESS_COARSE_LOCATION",
+              "android.permission.POST_NOTIFICATIONS",
+              "android.permission.VIBRATE",
+          ]
+
+          existing_perms = {
+              el.attrib.get(f"{ns}name")
+              for el in root.findall("uses-permission")
+          }
+          for perm in permissions:
+              if perm not in existing_perms:
+                  el = ET.Element("uses-permission", {f"{ns}name": perm})
+                  root.insert(0, el)
+
+          app = root.find("application")
+          if app is not None:
+              app.set(f"{ns}usesCleartextTraffic", "true")
+              app.set(f"{ns}label", "@string/app_name")
+
+          tree.write(manifest_path, encoding="utf-8", xml_declaration=True)
+          PY
+          python3 /tmp/update_manifest.py
+
+      - name: 7. Aktifkan Izin WebView Otomatis (Kamera & Mic)
+        run: |
+          MAIN_ACTIVITY="android/app/src/main/java/$(echo "$APP_ID" | tr '.' '/')/MainActivity.java"
+          if [ -f "$MAIN_ACTIVITY" ]; then
+            cat <<EOF > "$MAIN_ACTIVITY"
+          package $APP_ID;
+
+          import android.os.Bundle;
+          import android.webkit.PermissionRequest;
+          import android.webkit.WebChromeClient;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+            @Override
+            public void onCreate(Bundle savedInstanceState) {
+              super.onCreate(savedInstanceState);
+              this.bridge.getWebView().setWebChromeClient(new WebChromeClient() {
+                @Override
+                public void onPermissionRequest(final PermissionRequest request) {
+                  runOnUiThread(() -> request.grant(request.getResources()));
+                }
+              });
+            }
+          }
+          EOF
+          fi
+
+      - name: 8. Sync & Build APK Debug (Dengan Retry Anti-429)
+        env:
+          GRADLE_OPTS: "-Dorg.gradle.workers.max=2"
+        run: |
+          npx cap sync android
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ATTEMPT=1
+          MAX_ATTEMPTS=4
+          until ./gradlew assembleDebug --no-daemon --max-workers=2; do
+            if [ "$ATTEMPT" -ge "$MAX_ATTEMPTS" ]; then
+              echo "Gagal setelah $MAX_ATTEMPTS percobaan (kemungkinan masih rate-limit 429)."
+              exit 1
+            fi
+            SLEEP_SEC=$((ATTEMPT * 25))
+            echo "Percobaan $ATTEMPT gagal, menunggu ${SLEEP_SEC}s lalu coba lagi..."
+            sleep "$SLEEP_SEC"
+            ATTEMPT=$((ATTEMPT + 1))
+          done
 
-      - name: Publish APK Release
+      - name: 9. Siapkan File APK Hasil Build
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/${APK_FILENAME}"
+
+      - name: 10. Publish APK ke GitHub Release (Unduh Langsung .apk)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: Siap Bos APK v1.0.${{ github.run_number }}
-          files: android/app/build/outputs/apk/debug/app-debug.apk
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          tag_name: v${{ github.run_number }}
+          name: ${{ env.APP_NAME }} v${{ github.run_number }}
+          files: dist/${{ env.APK_FILENAME }}
+          make_latest: true
