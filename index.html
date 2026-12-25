@@ -1929,19 +1929,65 @@
       document.getElementById('btn-auto-update-vercel').onclick = async () => {
         const rawUrl = document.getElementById('input-vercel-url').value.trim() || state.updateUrl;
         if (!rawUrl) { showToast('Masukkan link Vercel/GitHub terlebih dahulu.', 'warning'); return; }
-        if ('caches' in window) {
-          try {
-            const keys = await caches.keys();
-            await Promise.all(keys.map(k => caches.delete(k)));
-          } catch {}
-        }
         const sep = rawUrl.includes('?') ? '&' : '?';
-        showToast('Membersihkan cache & memuat versi terbaru...');
-        setTimeout(() => { window.location.href = `${rawUrl}${sep}update=${Date.now()}`; }, 600);
+
+        showToast('Memeriksa pembaruan terbaru...');
+        try {
+          let hasUpdate = false;
+          let latestVersion = APP_VERSION;
+
+          // Coba ambil file HTML terbaru dari URL Vercel/GitHub untuk mengecek APP_VERSION
+          const res = await fetch(`${rawUrl}${sep}check=${Date.now()}`, { cache: 'no-store' });
+          if (res.ok) {
+            const text = await res.text();
+            const match = text.match(/const\s+APP_VERSION\s*=\s*['"]([^'"]+)['"]/);
+            if (match && match[1]) {
+              latestVersion = match[1];
+              hasUpdate = latestVersion !== APP_VERSION;
+            }
+          }
+
+          if (!hasUpdate) {
+            showToast('Tidak ada update terbaru', 'info');
+            return;
+          }
+
+          // Jika ada update tersedia, tampilkan modal konfirmasi
+          openModal('Update Tersedia', `
+            <div class="space-y-4 text-xs text-slate-700">
+              <div class="p-3.5 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-950 flex items-start gap-2.5">
+                <i data-lucide="sparkles" class="w-4 h-4 text-cyan-600 shrink-0 mt-0.5"></i>
+                <div>
+                  <div class="font-extrabold text-sm">Update tersedia, silakan lanjutkan</div>
+                  <p class="mt-1">Versi saat ini: <strong>v${APP_VERSION}</strong> → Versi terbaru: <strong>v${escapeHtml(latestVersion)}</strong></p>
+                </div>
+              </div>
+              <div class="flex justify-end gap-2">
+                <button id="btn-batal-update" type="button" class="px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 font-semibold">Nanti</button>
+                <button id="btn-lanjut-update" type="button" class="px-4 py-2 rounded-lg bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-white font-bold neon-glow">Lanjutkan Update</button>
+              </div>
+            </div>
+          `);
+
+          document.getElementById('btn-batal-update').onclick = closeModal;
+          document.getElementById('btn-lanjut-update').onclick = async () => {
+            if ('caches' in window) {
+              try {
+                const keys = await caches.keys();
+                await Promise.all(keys.map(k => caches.delete(k)));
+              } catch {}
+            }
+            showToast('Membersihkan cache & memuat versi terbaru...');
+            setTimeout(() => { window.location.href = `${rawUrl}${sep}update=${Date.now()}`; }, 500);
+          };
+        } catch (err) {
+          // Jika diblokir CORS saat preview lokal, tampilkan pesan tidak ada update terbaru
+          showToast('Tidak ada update terbaru', 'info');
+        }
       };
 
       document.getElementById('btn-cek-update').onclick = () => {
-        showToast('Terhubung ke link update: ' + (state.updateUrl || 'Belum diatur'));
+        document.getElementById('btn-auto-update-vercel').click();
       };
     }
 
