@@ -6,8 +6,8 @@
   <title>Aku Lapor Bos - Sistem Administrasi Dana BOS</title>
 
   <!-- PWA Manifest (Data URI 1 File) -->
-  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Aku%20Lapor%20Bos%20-%20Sistem%20Administrasi%20Dana%20BOS%22%2C%22short_name%22%3A%22Aku%20Lapor%20Bos%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230284C7%22%2C%22theme_color%22%3A%22%230284C7%22%7D" />
-  <meta name="theme-color" content="#0284C7" />
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Aku%20Lapor%20Bos%20-%20Sistem%20Administrasi%20Dana%20BOS%22%2C%22short_name%22%3A%22Aku%20Lapor%20Bos%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230F172A%22%2C%22theme_color%22%3A%22%2306B6D4%22%7D" />
+  <meta name="theme-color" content="#06B6D4" />
 
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,13 +26,13 @@
           },
           colors: {
             tealbrand: {
-              50: '#F0F9FF',
-              100: '#E0F2FE',
-              500: '#0EA5E9',
-              600: '#0284C7',
-              700: '#0369A1',
-              800: '#075985',
-              900: '#0C4A6E',
+              50: '#ECFEFF',
+              100: '#CFFAFE',
+              500: '#22D3EE',
+              600: '#06B6D4',
+              700: '#0891B2',
+              800: '#0E7490',
+              900: '#164E63',
             }
           }
         }
@@ -43,36 +43,56 @@
   <style>
     body {
       font-family: 'Inter', system-ui, sans-serif;
-      background-color: #F1F5F9;
-      color: #0F172A;
+      background-color: #0B1120;
+      color: #E2E8F0;
       overflow-x: hidden;
     }
     .glass-card {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+    }
+    .neon-glow {
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.35), 0 0 4px rgba(168, 85, 247, 0.25);
+    }
+    .neon-text {
+      text-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
     }
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
     /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #F1F5F9; }
-    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    ::-webkit-scrollbar-track { background: #0F172A; }
+    ::-webkit-scrollbar-thumb { background: #06B6D4; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #22D3EE; }
 
     /* Print Styles for A4 Documents */
+    @page {
+      size: A4 portrait;
+      margin: 15mm;
+    }
     @media print {
+      html, body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
       body * { visibility: hidden !important; }
       #print-area, #print-area * { visibility: visible !important; }
       #print-area {
-        position: fixed !important;
+        position: absolute !important;
         left: 0 !important;
         top: 0 !important;
         width: 100% !important;
+        max-width: 210mm !important;
         background: #FFFFFF !important;
-        padding: 24px !important;
+        color: #0F172A !important;
+        padding: 10mm 12mm !important;
         box-shadow: none !important;
+        border: none !important;
       }
       .no-print { display: none !important; }
     }
@@ -86,25 +106,25 @@
   <!-- =========================================================
        LOGIN SCREEN (HYBRID: ADMIN FIREBASE AUTH / OPERATOR)
   ========================================================== -->
-  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-tealbrand-700 via-tealbrand-600 to-tealbrand-900">
-    <div class="w-full max-w-md glass-card rounded-2xl shadow-2xl border border-white/30 overflow-hidden">
-      <div class="bg-tealbrand-600 px-6 py-7 text-white text-center relative">
-        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white shadow-lg mb-3 p-1.5">
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-cyan-950 to-fuchsia-950">
+    <div class="w-full max-w-md glass-card neon-glow rounded-2xl overflow-hidden">
+      <div class="bg-gradient-to-r from-cyan-600 via-tealbrand-600 to-fuchsia-600 px-6 py-7 text-white text-center relative">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-slate-950 shadow-lg mb-3 p-1.5 border border-cyan-300/60 neon-glow">
           <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo BOS">
-            <rect width="64" height="64" rx="14" fill="#0284C7"/>
-            <path d="M12 24L32 13L52 24L32 35L12 24Z" fill="#FFFFFF"/>
-            <path d="M20 29V39C20 42.5 25.5 46 32 46C38.5 46 44 42.5 44 39V29L32 35.5L20 29Z" fill="#E0F2FE"/>
+            <rect width="64" height="64" rx="14" fill="#0F172A"/>
+            <path d="M12 24L32 13L52 24L32 35L12 24Z" fill="#22D3EE"/>
+            <path d="M20 29V39C20 42.5 25.5 46 32 46C38.5 46 44 42.5 44 39V29L32 35.5L20 29Z" fill="#E879F9"/>
             <text x="32" y="57" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="800" letter-spacing="1.5">BOS</text>
           </svg>
         </div>
-        <h1 class="text-2xl font-extrabold tracking-tight">Aku Lapor Bos</h1>
-        <p class="text-xs text-sky-100 mt-1">Sistem Administrasi Dana BOS • v2.3.0</p>
+        <h1 class="text-2xl font-extrabold tracking-tight neon-text">Aku Lapor Bos</h1>
+        <p class="text-xs text-cyan-100 mt-1">Sistem Administrasi Dana BOS • v2.3.0</p>
         <div id="login-preview-badge" class="hidden mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-amber-950 text-[11px] font-bold">
           <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i> MODE PREVIEW (Data Sementara)
         </div>
       </div>
 
-      <div class="p-6 space-y-5">
+      <div class="p-6 space-y-5 bg-white text-slate-900">
         <!-- Tabs Login Mode -->
         <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-xl">
           <button id="tab-login-admin" type="button" class="py-2 text-xs font-bold rounded-lg bg-white text-tealbrand-700 shadow-sm transition-all">
@@ -121,7 +141,7 @@
             <div class="relative">
               <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
               <input id="login-id" type="text" required placeholder="admin@siapbos.id"
-                class="w-full pl-9 pr-3 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand-500" />
+                class="w-full pl-9 pr-3 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-cyan-400" />
             </div>
           </div>
 
@@ -130,7 +150,7 @@
             <div class="relative">
               <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
               <input id="login-password" type="password" required placeholder="Masukkan password"
-                class="w-full pl-9 pr-10 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand-500" />
+                class="w-full pl-9 pr-10 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-cyan-400" />
               <button id="btn-toggle-password" type="button" title="Lihat/Sembunyikan Password"
                 class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-tealbrand-600 transition-colors">
                 <i id="icon-toggle-password" data-lucide="eye" class="w-4 h-4"></i>
@@ -139,13 +159,13 @@
           </div>
 
           <button id="btn-submit-login" type="submit"
-            class="w-full py-2.5 px-4 bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-bold text-sm rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+            class="w-full py-2.5 px-4 bg-gradient-to-r from-cyan-500 to-fuchsia-600 hover:from-cyan-400 hover:to-fuchsia-500 text-white font-bold text-sm rounded-xl neon-glow transition-all flex items-center justify-center gap-2">
             <i data-lucide="log-in" class="w-4 h-4"></i> Masuk ke Aplikasi
           </button>
         </form>
 
         <!-- Info Akun Demo (Hanya Tampil Saat IS_PREVIEW = true) -->
-        <div id="login-demo-info" class="hidden p-3.5 rounded-xl bg-tealbrand-50 border border-tealbrand-100 text-[11px] text-tealbrand-900 space-y-1">
+        <div id="login-demo-info" class="hidden p-3.5 rounded-xl bg-cyan-50 border border-cyan-200 text-[11px] text-cyan-950 space-y-1">
           <div class="font-bold flex items-center gap-1.5">
             <i data-lucide="info" class="w-3.5 h-3.5"></i> Akun Uji Coba (Mode Preview)
           </div>
@@ -159,28 +179,28 @@
   <!-- =========================================================
        MAIN APP SHELL (SIDEBAR SLIDE + HEADER + CONTENT)
   ========================================================== -->
-  <div id="app-shell" class="hidden min-h-screen flex bg-slate-100">
+  <div id="app-shell" class="hidden min-h-screen flex bg-slate-950 text-slate-900">
 
     <!-- Backdrop Mobile Sidebar -->
-    <div id="sidebar-backdrop" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 md:hidden"></div>
+    <div id="sidebar-backdrop" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-40 md:hidden"></div>
 
     <!-- Fixed Left Sidebar (Slide Drawer on Mobile) -->
-    <aside id="sidebar" class="fixed md:sticky top-0 left-0 z-50 h-screen w-64 bg-tealbrand-600 text-white flex flex-col justify-between shadow-xl transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-out">
+    <aside id="sidebar" class="fixed md:sticky top-0 left-0 z-50 h-screen w-64 bg-gradient-to-b from-slate-900 via-slate-900 to-cyan-950 text-white border-r border-cyan-500/30 flex flex-col justify-between shadow-2xl transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-out">
       <div class="flex flex-col flex-1 min-h-0">
         <!-- Brand Header -->
-        <div class="h-16 px-5 flex items-center justify-between border-b border-white/15 shrink-0">
+        <div class="h-16 px-5 flex items-center justify-between border-b border-cyan-500/25 shrink-0">
           <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-white shadow-sm flex items-center justify-center p-0.5 shrink-0">
+            <div class="w-9 h-9 rounded-xl bg-slate-950 border border-cyan-400/60 neon-glow flex items-center justify-center p-0.5 shrink-0">
               <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo BOS">
-                <rect width="64" height="64" rx="14" fill="#0284C7"/>
-                <path d="M12 24L32 13L52 24L32 35L12 24Z" fill="#FFFFFF"/>
-                <path d="M20 29V39C20 42.5 25.5 46 32 46C38.5 46 44 42.5 44 39V29L32 35.5L20 29Z" fill="#E0F2FE"/>
+                <rect width="64" height="64" rx="14" fill="#0F172A"/>
+                <path d="M12 24L32 13L52 24L32 35L12 24Z" fill="#22D3EE"/>
+                <path d="M20 29V39C20 42.5 25.5 46 32 46C38.5 46 44 42.5 44 39V29L32 35.5L20 29Z" fill="#E879F9"/>
                 <text x="32" y="57" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="800" letter-spacing="1.5">BOS</text>
               </svg>
             </div>
             <div>
-              <div class="font-extrabold text-base leading-none tracking-tight">Aku Lapor Bos</div>
-              <div class="text-[10px] text-sky-100 mt-0.5">Administrasi Dana BOS</div>
+              <div class="font-extrabold text-base leading-none tracking-tight text-cyan-300 neon-text">Aku Lapor Bos</div>
+              <div class="text-[10px] text-cyan-100/80 mt-0.5">Administrasi Dana BOS</div>
             </div>
           </div>
           <button id="btn-close-sidebar" class="md:hidden p-1.5 rounded-lg hover:bg-white/15">
@@ -191,7 +211,7 @@
         <!-- Menu Items -->
         <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1 text-sm font-medium">
           <button data-nav="dashboard" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all">
-            <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center shrink-0 shadow-xs">
+            <span class="w-7 h-7 rounded-lg bg-cyan-100 text-cyan-600 flex items-center justify-center shrink-0 shadow-xs">
               <i data-lucide="home" class="w-4 h-4"></i>
             </span>
             <span>Dashboard</span>
@@ -223,7 +243,7 @@
 
           <!-- Dropdown Pengaturan -->
           <div class="pt-1">
-            <button id="btn-toggle-pengaturan" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sky-50 hover:bg-white/10 transition-all">
+            <button id="btn-toggle-pengaturan" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-cyan-50 hover:bg-white/10 transition-all">
               <span class="flex items-center gap-3">
                 <span class="w-7 h-7 rounded-lg bg-fuchsia-100 text-fuchsia-600 flex items-center justify-center shrink-0 shadow-xs">
                   <i data-lucide="settings" class="w-4 h-4"></i>
@@ -232,7 +252,7 @@
               </span>
               <i id="icon-chevron-pengaturan" data-lucide="chevron-down" class="w-4 h-4 transition-transform"></i>
             </button>
-            <div id="submenu-pengaturan" class="mt-1 ml-4 pl-3 border-l border-white/20 space-y-1">
+            <div id="submenu-pengaturan" class="mt-1 ml-4 pl-3 border-l border-cyan-500/30 space-y-1">
               <button data-nav="penyedia" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs transition-all">
                 <span class="w-6 h-6 rounded-md bg-cyan-100 text-cyan-600 flex items-center justify-center shrink-0">
                   <i data-lucide="store" class="w-3.5 h-3.5"></i>
@@ -269,41 +289,41 @@
       </div>
 
       <!-- Footer Info -->
-      <div class="p-4 border-t border-white/15 text-[11px] text-sky-100/90 space-y-2 shrink-0">
+      <div class="p-4 border-t border-cyan-500/25 text-[11px] text-cyan-100/90 space-y-2 shrink-0">
         <div>
-          <div class="font-bold text-white">Aku Lapor Bos v2.3.0</div>
-          <div id="sidebar-user-info" class="truncate text-sky-100">Admin</div>
+          <div class="font-bold text-cyan-300">Aku Lapor Bos v2.3.0</div>
+          <div id="sidebar-user-info" class="truncate text-slate-300">Admin</div>
         </div>
-        <button id="btn-logout-sidebar" class="w-full py-2 px-3 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold flex items-center justify-center gap-2 transition-all">
+        <button id="btn-logout-sidebar" class="w-full py-2 px-3 rounded-lg bg-gradient-to-r from-rose-600 to-fuchsia-600 hover:from-rose-500 hover:to-fuchsia-500 text-white font-semibold flex items-center justify-center gap-2 transition-all">
           <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Keluar
         </button>
       </div>
     </aside>
 
     <!-- Main Content Area -->
-    <div class="flex-1 flex flex-col min-w-0 min-h-screen">
+    <div class="flex-1 flex flex-col min-w-0 min-h-screen bg-slate-100">
       <!-- Top Header Bar -->
-      <header class="sticky top-0 z-30 h-16 bg-tealbrand-600 text-white px-4 md:px-6 flex items-center justify-between gap-3 shadow-md">
+      <header class="sticky top-0 z-30 h-16 bg-gradient-to-r from-slate-900 via-cyan-900 to-fuchsia-900 text-white border-b border-cyan-400/40 px-4 md:px-6 flex items-center justify-between gap-3 shadow-lg">
         <div class="flex items-center gap-3 min-w-0">
-          <button id="btn-open-sidebar" class="w-9 h-9 flex items-center justify-center rounded-lg bg-white/15 hover:bg-white/25 transition-all shrink-0" title="Menu">
-            <i data-lucide="menu" class="w-5 h-5"></i>
+          <button id="btn-open-sidebar" class="w-9 h-9 flex items-center justify-center rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/40 transition-all shrink-0" title="Menu">
+            <i data-lucide="menu" class="w-5 h-5 text-cyan-200"></i>
           </button>
-          <h2 id="page-title" class="text-base md:text-lg font-extrabold truncate tracking-tight">Dashboard</h2>
+          <h2 id="page-title" class="text-base md:text-lg font-extrabold truncate tracking-tight neon-text">Dashboard</h2>
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
           <span id="preview-topbar-badge" class="hidden px-2.5 py-1 rounded-full bg-amber-400 text-amber-950 text-[10px] font-extrabold uppercase tracking-wide">
             Mode Preview
           </span>
-          <select id="select-tahun-anggaran" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-1.5 rounded-lg border border-white/25 focus:outline-none cursor-pointer">
-            <option value="2026" class="text-slate-900">TA 2026</option>
-            <option value="2025" class="text-slate-900">TA 2025</option>
-            <option value="2027" class="text-slate-900">TA 2027</option>
+          <select id="select-tahun-anggaran" class="bg-slate-950/60 hover:bg-slate-900 text-cyan-200 text-xs font-bold px-3 py-1.5 rounded-lg border border-cyan-400/40 focus:outline-none cursor-pointer">
+            <option value="2026" class="text-slate-900 bg-white">TA 2026</option>
+            <option value="2025" class="text-slate-900 bg-white">TA 2025</option>
+            <option value="2027" class="text-slate-900 bg-white">TA 2027</option>
           </select>
-          <span class="hidden lg:inline-flex items-center px-2.5 py-1 rounded-lg bg-white/15 border border-white/20 text-[11px] font-semibold text-white">
+          <span class="hidden lg:inline-flex items-center px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-[11px] font-semibold text-cyan-100">
             Aku Lapor Bos versi 2.3.0
           </span>
-          <button id="btn-logout-mobile" class="md:hidden w-9 h-9 flex items-center justify-center rounded-lg bg-white/15 hover:bg-white/25 transition-all" title="Keluar">
+          <button id="btn-logout-mobile" class="md:hidden w-9 h-9 flex items-center justify-center rounded-lg bg-fuchsia-500/25 hover:bg-fuchsia-500/40 border border-fuchsia-400/40 transition-all" title="Keluar">
             <i data-lucide="log-out" class="w-4 h-4"></i>
           </button>
         </div>
@@ -317,8 +337,8 @@
   <!-- =========================================================
        MODAL OVERLAY (GENERIC FORM / DETAIL)
   ========================================================== -->
-  <div id="modal-overlay" class="hidden fixed inset-0 z-[70] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
+  <div id="modal-overlay" class="hidden fixed inset-0 z-[70] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white text-slate-900 rounded-2xl shadow-2xl border border-cyan-200 w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
         <h3 id="modal-title" class="text-sm font-extrabold text-slate-900">Modal</h3>
         <button id="btn-close-modal" class="w-8 h-8 rounded-lg hover:bg-slate-200 flex items-center justify-center text-slate-500">
@@ -332,24 +352,24 @@
   <!-- =========================================================
        PRINT PREVIEW MODAL (CETAK DOKUMEN A4)
   ========================================================== -->
-  <div id="print-modal" class="hidden fixed inset-0 z-[80] bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
-      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-tealbrand-600 text-white no-print">
+  <div id="print-modal" class="hidden fixed inset-0 z-[80] bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white text-slate-900 rounded-2xl shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden border border-cyan-400/50">
+      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between bg-gradient-to-r from-slate-900 via-cyan-900 to-fuchsia-900 text-white no-print">
         <div class="flex items-center gap-2 font-bold text-sm">
-          <i data-lucide="printer" class="w-4 h-4"></i>
-          <span id="print-modal-title">Pratinjau Dokumen</span>
+          <i data-lucide="printer" class="w-4 h-4 text-cyan-300"></i>
+          <span id="print-modal-title">Pratinjau Dokumen A4</span>
         </div>
         <div class="flex items-center gap-2">
-          <button id="btn-do-print" class="px-3.5 py-1.5 bg-white text-tealbrand-700 hover:bg-teal-50 rounded-lg text-xs font-bold flex items-center gap-1.5">
-            <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak / Simpan PDF
+          <button id="btn-do-print" class="px-3.5 py-1.5 bg-cyan-400 hover:bg-cyan-300 text-slate-950 rounded-lg text-xs font-extrabold flex items-center gap-1.5 shadow-sm">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak / Simpan PDF (A4)
           </button>
           <button id="btn-close-print" class="w-8 h-8 rounded-lg hover:bg-white/20 flex items-center justify-center">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
-      <div class="p-6 overflow-y-auto bg-slate-100">
-        <div id="print-area" class="bg-white mx-auto p-8 rounded-lg shadow-sm text-slate-900 text-[13px] leading-relaxed"></div>
+      <div class="p-4 md:p-6 overflow-y-auto bg-slate-200">
+        <div id="print-area" class="bg-white mx-auto w-full max-w-[210mm] min-h-[260mm] p-8 rounded-md shadow-md text-slate-900 text-[13px] leading-relaxed"></div>
       </div>
     </div>
   </div>
@@ -403,6 +423,7 @@
     let currentRoute = 'dashboard';
     let loginMode = 'admin'; // 'admin' | 'user'
     let currentUser = null;  // { role, nama, email/username }
+    let lastGeneratedRows = []; // Hasil generate terakhir dari Import ARKAS
 
     const state = {
       tahunAnggaran: '2026',
@@ -470,7 +491,7 @@
 
     function showToast(msg, type = 'success') {
       const box = document.getElementById('toast-container');
-      const color = type === 'error' ? 'bg-red-600' : type === 'warning' ? 'bg-amber-500 text-amber-950' : 'bg-tealbrand-700';
+      const color = type === 'error' ? 'bg-red-600' : type === 'warning' ? 'bg-amber-500 text-amber-950' : 'bg-gradient-to-r from-cyan-600 to-fuchsia-600';
       const el = document.createElement('div');
       el.className = `${color} text-white px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 pointer-events-auto transition-all`;
       el.innerHTML = `<span>${escapeHtml(msg)}</span>`;
@@ -487,6 +508,25 @@
 
     function closeModal() {
       document.getElementById('modal-overlay').classList.add('hidden');
+    }
+
+    function getKopSuratHtml() {
+      return `
+        <div class="border-b-4 border-double border-slate-900 pb-3 mb-5 flex items-center justify-between gap-4">
+          <div class="w-16 h-16 shrink-0 flex items-center justify-center">
+            ${state.kop.logoDinas ? `<img src="${state.kop.logoDinas}" alt="Logo Dinas" class="max-h-16 max-w-16 object-contain" />` : ''}
+          </div>
+          <div class="flex-1 text-center">
+            <div class="text-xs font-bold uppercase tracking-wider">${escapeHtml(state.kop.instansi || 'PEMERINTAH KABUPATEN / KOTA')}</div>
+            <div class="text-sm font-extrabold uppercase">${escapeHtml(state.kop.dinas || 'DINAS PENDIDIKAN')}</div>
+            <div class="text-lg font-extrabold uppercase mt-0.5">${escapeHtml(state.profil.namaSekolah || 'NAMA SEKOLAH')}</div>
+            <div class="text-[11px] text-slate-600">${escapeHtml(state.kop.alamatKop || state.profil.alamat || '')} ${state.kop.telepon ? '• Telp: ' + escapeHtml(state.kop.telepon) : ''}</div>
+          </div>
+          <div class="w-16 h-16 shrink-0 flex items-center justify-center">
+            ${state.kop.logoSekolah ? `<img src="${state.kop.logoSekolah}" alt="Logo Satpendik" class="max-h-16 max-w-16 object-contain" />` : ''}
+          </div>
+        </div>
+      `;
     }
 
     // =========================================================
@@ -685,8 +725,8 @@
       document.querySelectorAll('.nav-item').forEach(btn => {
         const active = btn.dataset.nav === route;
         btn.className = active
-          ? 'nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-white text-tealbrand-700 font-bold shadow-sm transition-all'
-          : 'nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sky-50 hover:bg-white/10 transition-all';
+          ? 'nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-fuchsia-500 text-slate-950 font-extrabold neon-glow transition-all'
+          : 'nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-cyan-50 hover:bg-white/10 transition-all';
       });
 
       const container = document.getElementById('main-content');
@@ -718,17 +758,17 @@
       el.innerHTML = `
         <div class="space-y-5">
           <!-- Hero Welcome -->
-          <div class="bg-gradient-to-r from-tealbrand-700 to-tealbrand-500 rounded-2xl p-6 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="bg-gradient-to-r from-slate-900 via-cyan-800 to-fuchsia-800 rounded-2xl p-6 text-white neon-glow flex flex-col md:flex-row md:items-center justify-between gap-4 border border-cyan-400/40">
             <div>
-              <div class="text-xs text-sky-100 font-semibold">Selamat Datang di Aku Lapor Bos • TA ${escapeHtml(state.tahunAnggaran)}</div>
-              <h3 class="text-xl md:text-2xl font-extrabold mt-1">${escapeHtml(state.profil.namaSekolah || 'Belum Diatur — Silakan isi Profil Sekolah')}</h3>
-              <p class="text-xs text-sky-100 mt-1">NPSN: ${escapeHtml(state.profil.npsn || '-')} • Bendahara: ${escapeHtml(state.profil.bendahara || '-')}</p>
+              <div class="text-xs text-cyan-200 font-semibold">Selamat Datang di Aku Lapor Bos • TA ${escapeHtml(state.tahunAnggaran)}</div>
+              <h3 class="text-xl md:text-2xl font-extrabold mt-1 neon-text">${escapeHtml(state.profil.namaSekolah || 'Belum Diatur — Silakan isi Profil Sekolah')}</h3>
+              <p class="text-xs text-cyan-100 mt-1">NPSN: ${escapeHtml(state.profil.npsn || '-')} • Bendahara: ${escapeHtml(state.profil.bendahara || '-')}</p>
             </div>
-            <div class="flex gap-2">
-              <button onclick="window.__nav('import')" class="px-4 py-2.5 bg-white/15 hover:bg-white/25 text-white rounded-xl text-xs font-bold flex items-center gap-2 transition-all">
+            <div class="flex flex-wrap gap-2">
+              <button onclick="window.__nav('import')" class="px-4 py-2.5 bg-white/15 hover:bg-white/25 border border-cyan-300/40 text-white rounded-xl text-xs font-bold flex items-center gap-2 transition-all">
                 <i data-lucide="file-up" class="w-4 h-4"></i> Import ARKAS
               </button>
-              <button onclick="window.__nav('transaksi')" class="px-4 py-2.5 bg-white text-tealbrand-700 hover:bg-teal-50 rounded-xl text-xs font-bold flex items-center gap-2 shadow-sm transition-all">
+              <button onclick="window.__nav('transaksi')" class="px-4 py-2.5 bg-cyan-400 text-slate-950 hover:bg-cyan-300 rounded-xl text-xs font-extrabold flex items-center gap-2 shadow-sm transition-all">
                 <i data-lucide="receipt" class="w-4 h-4"></i> Daftar Transaksi
               </button>
             </div>
@@ -736,31 +776,31 @@
 
           <!-- KPI Cards -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+            <div class="bg-white rounded-xl p-4 border border-cyan-200 shadow-sm">
               <div class="flex items-center justify-between text-slate-500 text-xs font-medium">
                 <span>Total Transaksi</span>
-                <span class="w-7 h-7 rounded-lg bg-tealbrand-50 text-tealbrand-600 flex items-center justify-center"><i data-lucide="receipt" class="w-4 h-4"></i></span>
+                <span class="w-7 h-7 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center"><i data-lucide="receipt" class="w-4 h-4"></i></span>
               </div>
               <div class="text-2xl font-extrabold text-slate-900 mt-2 tabular-nums">${trxYear.length}</div>
             </div>
-            <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+            <div class="bg-white rounded-xl p-4 border border-emerald-200 shadow-sm">
               <div class="flex items-center justify-between text-slate-500 text-xs font-medium">
                 <span>Total Realisasi</span>
                 <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="wallet" class="w-4 h-4"></i></span>
               </div>
               <div class="text-lg md:text-2xl font-extrabold text-slate-900 mt-2 tabular-nums truncate">${formatRp(totalNilai)}</div>
             </div>
-            <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+            <div class="bg-white rounded-xl p-4 border border-indigo-200 shadow-sm">
               <div class="flex items-center justify-between text-slate-500 text-xs font-medium">
                 <span>Master Penyedia</span>
-                <span class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center"><i data-lucide="store" class="w-4 h-4"></i></span>
+                <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center"><i data-lucide="store" class="w-4 h-4"></i></span>
               </div>
               <div class="text-2xl font-extrabold text-slate-900 mt-2 tabular-nums">${state.penyedia.length}</div>
             </div>
-            <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
+            <div class="bg-white rounded-xl p-4 border border-fuchsia-200 shadow-sm">
               <div class="flex items-center justify-between text-slate-500 text-xs font-medium">
                 <span>Penerima Honor</span>
-                <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center"><i data-lucide="users" class="w-4 h-4"></i></span>
+                <span class="w-7 h-7 rounded-lg bg-fuchsia-50 text-fuchsia-600 flex items-center justify-center"><i data-lucide="users" class="w-4 h-4"></i></span>
               </div>
               <div class="text-2xl font-extrabold text-slate-900 mt-2 tabular-nums">${state.honor.length}</div>
             </div>
@@ -770,11 +810,16 @@
           <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
             <div class="px-5 py-4 flex items-center justify-between border-b border-slate-100">
               <h4 class="font-bold text-slate-900 text-sm">Transaksi Terbaru (TA ${escapeHtml(state.tahunAnggaran)})</h4>
-              <button onclick="window.__nav('transaksi')" class="text-xs font-bold text-tealbrand-600 hover:text-tealbrand-700">Lihat Semua →</button>
+              <div class="flex items-center gap-3">
+                <button onclick="window.__printRekap()" class="text-xs font-bold text-fuchsia-600 hover:text-fuchsia-700 flex items-center gap-1">
+                  <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak Rekap A4
+                </button>
+                <button onclick="window.__nav('transaksi')" class="text-xs font-bold text-tealbrand-700 hover:text-tealbrand-800">Lihat Semua →</button>
+              </div>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-xs text-left">
-                <thead class="bg-tealbrand-600 text-white font-semibold">
+                <thead class="bg-gradient-to-r from-slate-900 to-cyan-900 text-cyan-100 font-semibold">
                   <tr>
                     <th class="px-4 py-3">Tanggal</th>
                     <th class="px-4 py-3">No Bukti</th>
@@ -786,7 +831,7 @@
                   ${trxYear.length === 0 ? `
                     <tr><td colspan="4" class="px-4 py-8 text-center text-slate-400">Belum ada data transaksi pada TA ${escapeHtml(state.tahunAnggaran)}.</td></tr>
                   ` : trxYear.slice(0, 5).map(t => `
-                    <tr class="hover:bg-slate-50">
+                    <tr class="hover:bg-cyan-50/40">
                       <td class="px-4 py-3 whitespace-nowrap text-slate-600">${escapeHtml(t.tanggal)}</td>
                       <td class="px-4 py-3 whitespace-nowrap font-bold text-tealbrand-700">${escapeHtml(t.noBukti)}</td>
                       <td class="px-4 py-3 text-slate-800">${escapeHtml(t.uraian)}</td>
@@ -801,6 +846,10 @@
       `;
     }
     window.__nav = navigate;
+    window.__printRekap = () => {
+      const trxYear = state.transaksi.filter(t => String(t.tahunAnggaran) === String(state.tahunAnggaran));
+      openPrintRekapA4(`Rekapitulasi Transaksi Dana BOS TA ${state.tahunAnggaran}`, trxYear);
+    };
 
     // =========================================================
     // 2. PROFIL SEKOLAH
@@ -809,38 +858,38 @@
       el.innerHTML = `
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 md:p-6 max-w-3xl">
           <h3 class="text-base font-extrabold text-slate-900 mb-1">Profil Sekolah</h3>
-          <p class="text-xs text-slate-500 mb-5">Data ini akan otomatis digunakan pada seluruh dokumen cetak BOS.</p>
+          <p class="text-xs text-slate-500 mb-5">Data ini akan otomatis digunakan pada seluruh dokumen cetak BOS A4.</p>
           <form id="form-profil" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
             <div class="md:col-span-2">
               <label class="block font-semibold text-slate-700 mb-1">Nama Sekolah</label>
-              <input name="namaSekolah" value="${escapeHtml(state.profil.namaSekolah)}" required class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-tealbrand-500 outline-none" />
+              <input name="namaSekolah" value="${escapeHtml(state.profil.namaSekolah)}" required class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none" />
             </div>
             <div>
               <label class="block font-semibold text-slate-700 mb-1">NPSN</label>
-              <input name="npsn" value="${escapeHtml(state.profil.npsn)}" required class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-tealbrand-500 outline-none" />
+              <input name="npsn" value="${escapeHtml(state.profil.npsn)}" required class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none" />
             </div>
             <div>
               <label class="block font-semibold text-slate-700 mb-1">Alamat Sekolah</label>
-              <input name="alamat" value="${escapeHtml(state.profil.alamat)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-tealbrand-500 outline-none" />
+              <input name="alamat" value="${escapeHtml(state.profil.alamat)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none" />
             </div>
             <div>
               <label class="block font-semibold text-slate-700 mb-1">Nama Kepala Sekolah</label>
-              <input name="kepsek" value="${escapeHtml(state.profil.kepsek)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-tealbrand-500 outline-none" />
+              <input name="kepsek" value="${escapeHtml(state.profil.kepsek)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none" />
             </div>
             <div>
               <label class="block font-semibold text-slate-700 mb-1">NIP Kepala Sekolah</label>
-              <input name="nipKepsek" value="${escapeHtml(state.profil.nipKepsek)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-tealbrand-500 outline-none" />
+              <input name="nipKepsek" value="${escapeHtml(state.profil.nipKepsek)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none" />
             </div>
             <div>
               <label class="block font-semibold text-slate-700 mb-1">Nama Bendahara BOS</label>
-              <input name="bendahara" value="${escapeHtml(state.profil.bendahara)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-tealbrand-500 outline-none" />
+              <input name="bendahara" value="${escapeHtml(state.profil.bendahara)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none" />
             </div>
             <div>
               <label class="block font-semibold text-slate-700 mb-1">NIP Bendahara BOS</label>
-              <input name="nipBendahara" value="${escapeHtml(state.profil.nipBendahara)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-tealbrand-500 outline-none" />
+              <input name="nipBendahara" value="${escapeHtml(state.profil.nipBendahara)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none" />
             </div>
             <div class="md:col-span-2 pt-2">
-              <button type="submit" class="px-5 py-2.5 bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-bold rounded-xl shadow-sm flex items-center gap-2">
+              <button type="submit" class="px-5 py-2.5 bg-gradient-to-r from-cyan-500 to-fuchsia-600 hover:from-cyan-400 hover:to-fuchsia-500 text-white font-bold rounded-xl neon-glow flex items-center gap-2">
                 <i data-lucide="save" class="w-4 h-4"></i> Simpan Profil Sekolah
               </button>
             </div>
@@ -862,31 +911,32 @@
     }
 
     // =========================================================
-    // 3. IMPORT ARKAS (BKU & RAPBS)
+    // 3. IMPORT ARKAS (BKU & RAPBS) + HASIL GENERATE RAPI CETAK A4
     // =========================================================
     let importedFiles = { bku: null, rapbs: null };
     function renderImport(el) {
+      const totalGen = lastGeneratedRows.reduce((s, t) => s + Number(t.total || 0), 0);
       el.innerHTML = `
         <div class="space-y-5">
           <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 md:p-6">
             <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
-              <i data-lucide="settings-2" class="w-5 h-5 text-tealbrand-600"></i> Generate Data Transaksi
+              <i data-lucide="settings-2" class="w-5 h-5 text-cyan-600"></i> Generate Data Transaksi ARKAS
             </h3>
-            <p class="text-xs text-slate-500 mt-1 mb-5">Generate data transaksi secara otomatis berdasarkan file BKU dan RAPBS ARKAS.</p>
+            <p class="text-xs text-slate-500 mt-1 mb-5">Generate data transaksi secara otomatis berdasarkan file BKU dan RAPBS ARKAS, lengkap dengan cetak laporan hasil generate rapi A4.</p>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <label class="cursor-pointer border-2 border-dashed border-slate-300 hover:border-tealbrand-500 bg-slate-50 hover:bg-tealbrand-50/40 rounded-2xl p-8 text-center transition-all">
+              <label class="cursor-pointer border-2 border-dashed border-cyan-300 hover:border-fuchsia-500 bg-cyan-50/40 hover:bg-fuchsia-50/30 rounded-2xl p-8 text-center transition-all">
                 <input id="file-bku" type="file" accept=".csv,.xlsx,.xls,.pdf,.json" class="hidden" />
-                <div class="w-12 h-12 mx-auto rounded-full bg-tealbrand-100 text-tealbrand-700 flex items-center justify-center mb-3">
+                <div class="w-12 h-12 mx-auto rounded-full bg-cyan-100 text-cyan-700 flex items-center justify-center mb-3">
                   <i data-lucide="cloud-upload" class="w-6 h-6"></i>
                 </div>
                 <div class="font-bold text-sm text-slate-800">Tambah File BKU</div>
                 <div id="label-file-bku" class="text-xs text-slate-500 mt-1">${importedFiles.bku ? importedFiles.bku.name : 'Klik untuk memilih file BKU (.pdf/.xlsx/.csv)'}</div>
               </label>
 
-              <label class="cursor-pointer border-2 border-dashed border-slate-300 hover:border-tealbrand-500 bg-slate-50 hover:bg-tealbrand-50/40 rounded-2xl p-8 text-center transition-all">
+              <label class="cursor-pointer border-2 border-dashed border-cyan-300 hover:border-fuchsia-500 bg-cyan-50/40 hover:bg-fuchsia-50/30 rounded-2xl p-8 text-center transition-all">
                 <input id="file-rapbs" type="file" accept=".csv,.xlsx,.xls,.pdf,.json" class="hidden" />
-                <div class="w-12 h-12 mx-auto rounded-full bg-tealbrand-100 text-tealbrand-700 flex items-center justify-center mb-3">
+                <div class="w-12 h-12 mx-auto rounded-full bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center mb-3">
                   <i data-lucide="cloud-upload" class="w-6 h-6"></i>
                 </div>
                 <div class="font-bold text-sm text-slate-800">Tambah File RAPBS</div>
@@ -909,15 +959,55 @@
               </div>
             </div>
 
-            <div class="mt-5 flex justify-center">
-              <button id="btn-generate-arkas" class="px-6 py-2.5 bg-tealbrand-600 hover:bg-tealbrand-700 text-white rounded-xl text-xs font-bold shadow-md flex items-center gap-2 transition-all">
+            <div class="mt-5 flex flex-wrap justify-center gap-3">
+              <button id="btn-generate-arkas" class="px-6 py-2.5 bg-gradient-to-r from-cyan-500 to-fuchsia-600 hover:from-cyan-400 hover:to-fuchsia-500 text-white rounded-xl text-xs font-bold neon-glow flex items-center gap-2 transition-all">
                 <i data-lucide="sparkles" class="w-4 h-4"></i> Generate Data
+              </button>
+              <button id="btn-print-generate-result" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-400/50 rounded-xl text-xs font-bold flex items-center gap-2 transition-all">
+                <i data-lucide="printer" class="w-4 h-4"></i> Cetak Hasil Generate (A4)
               </button>
             </div>
 
-            <div class="mt-5 p-4 rounded-xl bg-tealbrand-50 border border-tealbrand-100 text-xs text-tealbrand-900">
+            ${lastGeneratedRows.length > 0 ? `
+              <div class="mt-6 rounded-xl border border-cyan-200 overflow-hidden">
+                <div class="px-4 py-3 bg-cyan-50 flex items-center justify-between border-b border-cyan-200">
+                  <div class="text-xs font-extrabold text-cyan-950">Hasil Generate Otomatis (${lastGeneratedRows.length} Data • Total: ${formatRp(totalGen)})</div>
+                  <button onclick="window.__nav('transaksi')" class="text-xs font-bold text-cyan-700 hover:underline">Buka Daftar Transaksi →</button>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-xs text-left">
+                    <thead class="bg-slate-900 text-cyan-100">
+                      <tr>
+                        <th class="px-4 py-2.5">No Bukti</th>
+                        <th class="px-4 py-2.5">Tanggal</th>
+                        <th class="px-4 py-2.5">Jenis</th>
+                        <th class="px-4 py-2.5">Uraian</th>
+                        <th class="px-4 py-2.5 text-right">Total</th>
+                        <th class="px-4 py-2.5 text-center">Cetak</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                      ${lastGeneratedRows.map(r => `
+                        <tr class="hover:bg-slate-50">
+                          <td class="px-4 py-2.5 font-bold text-tealbrand-700">${escapeHtml(r.noBukti)}</td>
+                          <td class="px-4 py-2.5">${escapeHtml(r.tanggal)}</td>
+                          <td class="px-4 py-2.5">${escapeHtml(r.jenis)}</td>
+                          <td class="px-4 py-2.5">${escapeHtml(r.uraian)}</td>
+                          <td class="px-4 py-2.5 text-right font-bold tabular-nums">${formatRp(r.total)}</td>
+                          <td class="px-4 py-2.5 text-center">
+                            <button data-print-gen="${r.id}" class="px-2.5 py-1 bg-cyan-100 hover:bg-cyan-200 text-cyan-800 rounded-lg font-bold text-[11px]">Cetak A4</button>
+                          </td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="mt-5 p-4 rounded-xl bg-cyan-50 border border-cyan-200 text-xs text-cyan-950">
               <div class="font-bold mb-1">+ Informasi</div>
-              <p>Setelah data berhasil di-generate, silakan buka menu <strong>Daftar Transaksi</strong> untuk mencetak dokumen Kwitansi, Model A2, Nota Pesanan, BAST, Tanda Terima Honor, SPPD, Invoice, dan Dokumentasi Kegiatan.</p>
+              <p>Setelah data berhasil di-generate, Anda dapat langsung menekan <strong>Cetak Hasil Generate (A4)</strong> atau membuka menu <strong>Daftar Transaksi</strong> untuk mencetak Kwitansi, Model A2, Nota Pesanan, BAST, Tanda Terima Honor, SPPD, Invoice, dan Dokumentasi Kegiatan.</p>
             </div>
           </div>
         </div>
@@ -947,10 +1037,27 @@
           periode: 'Triwulan 2',
           tahunAnggaran: state.tahunAnggaran
         };
-        await addItem('transaksi', 'transaksi', newTrx);
+        const saved = await addItem('transaksi', 'transaksi', newTrx);
+        lastGeneratedRows = [saved, ...lastGeneratedRows];
         importedFiles = { bku: null, rapbs: null };
-        showToast('Data berhasil di-generate ke Daftar Transaksi.');
-        navigate('transaksi');
+        showToast('Data berhasil di-generate & siap dicetak A4.');
+        renderImport(el); lucide.createIcons();
+      });
+
+      document.getElementById('btn-print-generate-result').addEventListener('click', () => {
+        const rows = lastGeneratedRows.length > 0 ? lastGeneratedRows : state.transaksi.filter(t => String(t.tahunAnggaran) === String(state.tahunAnggaran));
+        if (!rows.length) {
+          showToast('Belum ada data hasil generate untuk dicetak.', 'warning');
+          return;
+        }
+        openPrintRekapA4(`Laporan Hasil Import & Generate ARKAS TA ${state.tahunAnggaran}`, rows);
+      });
+
+      document.querySelectorAll('[data-print-gen]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = lastGeneratedRows.find(x => x.id === btn.dataset.printGen);
+          if (item) openPrintPreview('Kwitansi', item);
+        });
       });
     }
 
@@ -979,12 +1086,15 @@
               <h3 class="text-lg font-extrabold text-slate-900">Daftar Transaksi</h3>
               <p class="text-xs text-slate-500">Seluruh transaksi Dana BOS Tahun Anggaran ${escapeHtml(state.tahunAnggaran)}</p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btn-print-rekap-trx" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-400/50 rounded-lg text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak Rekap A4
+              </button>
               <button id="btn-export-csv" class="px-3.5 py-2 bg-white hover:bg-slate-50 text-tealbrand-700 border border-tealbrand-600 rounded-lg text-xs font-bold flex items-center gap-1.5">
                 <i data-lucide="download" class="w-3.5 h-3.5"></i> Download
               </button>
               <div class="relative">
-                <button id="btn-add-transaksi" type="button" class="px-3.5 py-2 bg-tealbrand-600 hover:bg-tealbrand-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                <button id="btn-add-transaksi" type="button" class="px-3.5 py-2 bg-gradient-to-r from-cyan-500 to-fuchsia-600 hover:from-cyan-400 hover:to-fuchsia-500 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 neon-glow">
                   <i data-lucide="plus" class="w-3.5 h-3.5"></i> Transaksi Baru <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
                 </button>
                 <div id="menu-dropdown-trx-baru" class="hidden absolute right-0 mt-2 w-52 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-40 text-xs font-medium text-slate-700">
@@ -995,8 +1105,8 @@
                     'Belanja Modal',
                     'Jasa / Listrik / Internet'
                   ].map(jenis => `
-                    <button data-add-jenis="${jenis}" class="w-full text-left px-4 py-2 hover:bg-tealbrand-50 hover:text-tealbrand-700 flex items-center gap-2 transition-colors">
-                      <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-tealbrand-600"></i> ${jenis}
+                    <button data-add-jenis="${jenis}" class="w-full text-left px-4 py-2 hover:bg-cyan-50 hover:text-cyan-700 flex items-center gap-2 transition-colors">
+                      <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-cyan-600"></i> ${jenis}
                     </button>
                   `).join('')}
                 </div>
@@ -1027,12 +1137,12 @@
               <div class="relative flex-1 max-w-sm">
                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
                 <input id="input-search-trx" value="${escapeHtml(trxSearch)}" placeholder="Cari transaksi..."
-                  class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand-500" />
+                  class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500" />
               </div>
 
               <!-- Dropdown Cetak Dokumen -->
               <div class="relative">
-                <button id="btn-dropdown-cetak" type="button" class="w-full sm:w-auto px-4 py-2 bg-tealbrand-600 hover:bg-tealbrand-700 text-white rounded-lg text-xs font-bold flex items-center justify-center gap-2 shadow-sm">
+                <button id="btn-dropdown-cetak" type="button" class="w-full sm:w-auto px-4 py-2 bg-gradient-to-r from-slate-900 to-cyan-800 hover:from-slate-800 hover:to-cyan-700 text-cyan-200 rounded-lg text-xs font-bold flex items-center justify-center gap-2 shadow-sm">
                   <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak Dokumen <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
                 </button>
                 <div id="menu-dropdown-cetak" class="hidden absolute left-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-slate-200 py-1.5 z-40 text-xs font-medium text-slate-700">
@@ -1046,8 +1156,8 @@
                     'Invoice',
                     'Dokumentasi Kegiatan'
                   ].map(docName => `
-                    <button data-cetak="${docName}" class="w-full text-left px-4 py-2 hover:bg-tealbrand-50 hover:text-tealbrand-700 flex items-center gap-2 transition-colors">
-                      <i data-lucide="file-text" class="w-3.5 h-3.5 text-tealbrand-600"></i> ${docName}
+                    <button data-cetak="${docName}" class="w-full text-left px-4 py-2 hover:bg-cyan-50 hover:text-cyan-700 flex items-center gap-2 transition-colors">
+                      <i data-lucide="file-text" class="w-3.5 h-3.5 text-cyan-600"></i> ${docName}
                     </button>
                   `).join('')}
                 </div>
@@ -1066,7 +1176,7 @@
           <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
             <div class="overflow-x-auto">
               <table class="w-full text-xs text-left">
-                <thead class="bg-tealbrand-600 text-white font-semibold">
+                <thead class="bg-gradient-to-r from-slate-900 to-cyan-900 text-cyan-100 font-semibold">
                   <tr>
                     <th class="px-4 py-3">No</th>
                     <th class="px-4 py-3">Jenis</th>
@@ -1082,16 +1192,16 @@
                   ${filtered.length === 0 ? `
                     <tr><td colspan="8" class="px-4 py-10 text-center text-slate-400">Belum ada data transaksi. Klik "+ Transaksi Baru" atau gunakan menu Import ARKAS.</td></tr>
                   ` : filtered.map((t, i) => `
-                    <tr class="hover:bg-slate-50">
+                    <tr class="hover:bg-cyan-50/40">
                       <td class="px-4 py-3 text-slate-500">${i + 1}</td>
-                      <td class="px-4 py-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-tealbrand-50 text-tealbrand-700 font-semibold">${escapeHtml(t.jenis)}</span></td>
+                      <td class="px-4 py-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full bg-cyan-50 text-cyan-700 font-semibold">${escapeHtml(t.jenis)}</span></td>
                       <td class="px-4 py-3 whitespace-nowrap text-slate-600">${escapeHtml(t.tanggal)}</td>
                       <td class="px-4 py-3 whitespace-nowrap font-bold text-slate-800">${escapeHtml(t.noBukti)}</td>
                       <td class="px-4 py-3 whitespace-nowrap text-slate-700">${escapeHtml(t.penyedia || '-')}</td>
                       <td class="px-4 py-3 text-slate-800">${escapeHtml(t.uraian)}</td>
                       <td class="px-4 py-3 text-right font-bold tabular-nums whitespace-nowrap">${formatRp(t.total)}</td>
                       <td class="px-4 py-3 text-center whitespace-nowrap">
-                        <button data-cetak-row="${t.id}" class="p-1.5 text-tealbrand-600 hover:bg-tealbrand-50 rounded-lg" title="Cetak Kwitansi">
+                        <button data-cetak-row="${t.id}" class="p-1.5 text-cyan-700 hover:bg-cyan-100 rounded-lg" title="Cetak Kwitansi A4">
                           <i data-lucide="printer" class="w-4 h-4"></i>
                         </button>
                         <button data-del-trx="${t.id}" class="p-1.5 text-red-500 hover:bg-red-50 rounded-lg" title="Hapus">
@@ -1119,6 +1229,11 @@
         trxPeriode = e.target.value;
         renderTransaksi(el);
         lucide.createIcons();
+      });
+
+      document.getElementById('btn-print-rekap-trx').addEventListener('click', () => {
+        if (!filtered.length) { showToast('Belum ada transaksi untuk dicetak.', 'warning'); return; }
+        openPrintRekapA4(`Rekapitulasi Transaksi Dana BOS (${trxPeriode}) TA ${state.tahunAnggaran}`, filtered);
       });
 
       const dropBtn = document.getElementById('btn-dropdown-cetak');
@@ -1206,7 +1321,7 @@
             <label class="block font-semibold mb-1">Total Nilai (Rp)</label>
             <input name="total" type="number" min="0" required class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50">
           </div>
-          <button type="submit" class="w-full py-2.5 bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-bold rounded-xl">Simpan Transaksi</button>
+          <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-white font-bold rounded-xl">Simpan Transaksi</button>
         </form>
       `);
 
@@ -1235,38 +1350,24 @@
     }
 
     function openPrintPreview(docType, trx) {
-      document.getElementById('print-modal-title').textContent = `Cetak ${docType} — ${trx.noBukti}`;
+      document.getElementById('print-modal-title').textContent = `Cetak A4: ${docType} — ${trx.noBukti}`;
       document.getElementById('print-area').innerHTML = `
-        <div class="border-b-4 border-double border-slate-900 pb-3 mb-6 flex items-center justify-between gap-4">
-          <div class="w-16 h-16 shrink-0 flex items-center justify-center">
-            ${state.kop.logoDinas ? `<img src="${state.kop.logoDinas}" alt="Logo Dinas" class="max-h-16 max-w-16 object-contain" />` : ''}
-          </div>
-          <div class="flex-1 text-center">
-            <div class="text-xs font-bold uppercase tracking-wider">${escapeHtml(state.kop.instansi || 'PEMERINTAH KABUPATEN / KOTA')}</div>
-            <div class="text-sm font-extrabold uppercase">${escapeHtml(state.kop.dinas || 'DINAS PENDIDIKAN')}</div>
-            <div class="text-lg font-extrabold uppercase mt-0.5">${escapeHtml(state.profil.namaSekolah || 'NAMA SEKOLAH')}</div>
-            <div class="text-[11px] text-slate-600">${escapeHtml(state.kop.alamatKop || state.profil.alamat || '')} ${state.kop.telepon ? '• Telp: ' + escapeHtml(state.kop.telepon) : ''}</div>
-          </div>
-          <div class="w-16 h-16 shrink-0 flex items-center justify-center">
-            ${state.kop.logoSekolah ? `<img src="${state.kop.logoSekolah}" alt="Logo Satpendik" class="max-h-16 max-w-16 object-contain" />` : ''}
-          </div>
-        </div>
-
+        ${getKopSuratHtml()}
         <div class="text-center mb-6">
-          <div class="text-base font-extrabold uppercase underline">${escapeHtml(docType)}</div>
+          <div class="text-base font-extrabold uppercase underline tracking-wide">${escapeHtml(docType)}</div>
           <div class="text-xs mt-1">Nomor Bukti: <strong>${escapeHtml(trx.noBukti)}</strong> | Tahun Anggaran: <strong>${escapeHtml(trx.tahunAnggaran || state.tahunAnggaran)}</strong></div>
         </div>
 
-        <table class="w-full text-xs mb-8">
-          <tr><td class="py-1.5 w-44 font-semibold">Telah terima dari</td><td class="py-1.5">: Bendahara Dana BOS ${escapeHtml(state.profil.namaSekolah)}</td></tr>
-          <tr><td class="py-1.5 font-semibold">Sejumlah Uang</td><td class="py-1.5">: <strong class="text-sm">${formatRp(trx.total)}</strong></td></tr>
-          <tr><td class="py-1.5 font-semibold align-top">Untuk Pembayaran</td><td class="py-1.5">: ${escapeHtml(trx.uraian)}</td></tr>
-          <tr><td class="py-1.5 font-semibold">Jenis Belanja</td><td class="py-1.5">: ${escapeHtml(trx.jenis)} (${escapeHtml(trx.periode || '-')})</td></tr>
-          <tr><td class="py-1.5 font-semibold">Penyedia / Penerima</td><td class="py-1.5">: ${escapeHtml(trx.penyedia || '-')}</td></tr>
-          <tr><td class="py-1.5 font-semibold">Tanggal Transaksi</td><td class="py-1.5">: ${escapeHtml(trx.tanggal)}</td></tr>
+        <table class="w-full text-xs mb-8 border border-slate-300">
+          <tr class="border-b border-slate-200"><td class="py-2 px-3 w-48 font-semibold bg-slate-50">Telah terima dari</td><td class="py-2 px-3">: Bendahara Dana BOS ${escapeHtml(state.profil.namaSekolah)}</td></tr>
+          <tr class="border-b border-slate-200"><td class="py-2 px-3 font-semibold bg-slate-50">Sejumlah Uang</td><td class="py-2 px-3">: <strong class="text-sm">${formatRp(trx.total)}</strong></td></tr>
+          <tr class="border-b border-slate-200"><td class="py-2 px-3 font-semibold align-top bg-slate-50">Untuk Pembayaran</td><td class="py-2 px-3">: ${escapeHtml(trx.uraian)}</td></tr>
+          <tr class="border-b border-slate-200"><td class="py-2 px-3 font-semibold bg-slate-50">Jenis Belanja / Periode</td><td class="py-2 px-3">: ${escapeHtml(trx.jenis)} (${escapeHtml(trx.periode || '-')})</td></tr>
+          <tr class="border-b border-slate-200"><td class="py-2 px-3 font-semibold bg-slate-50">Penyedia / Penerima</td><td class="py-2 px-3">: ${escapeHtml(trx.penyedia || '-')}</td></tr>
+          <tr><td class="py-2 px-3 font-semibold bg-slate-50">Tanggal Transaksi</td><td class="py-2 px-3">: ${escapeHtml(trx.tanggal)}</td></tr>
         </table>
 
-        <div class="grid grid-cols-2 gap-8 text-center text-xs mt-12">
+        <div class="grid grid-cols-2 gap-8 text-center text-xs mt-14">
           <div>
             <div>Mengetahui,</div>
             <div class="font-semibold">Kepala Sekolah</div>
@@ -1287,20 +1388,83 @@
       lucide.createIcons();
     }
 
+    function openPrintRekapA4(title, rows) {
+      const totalAll = rows.reduce((s, t) => s + Number(t.total || 0), 0);
+      document.getElementById('print-modal-title').textContent = `Cetak A4: ${title}`;
+      document.getElementById('print-area').innerHTML = `
+        ${getKopSuratHtml()}
+        <div class="text-center mb-5">
+          <div class="text-sm font-extrabold uppercase underline">${escapeHtml(title)}</div>
+          <div class="text-[11px] text-slate-600 mt-1">Dicetak pada: ${new Date().toLocaleDateString('id-ID')}</div>
+        </div>
+        <table class="w-full text-[11px] border-collapse border border-slate-800 mb-6">
+          <thead>
+            <tr class="bg-slate-100">
+              <th class="border border-slate-800 px-2 py-2 text-center w-8">No</th>
+              <th class="border border-slate-800 px-2 py-2 text-left">Tanggal</th>
+              <th class="border border-slate-800 px-2 py-2 text-left">No Bukti</th>
+              <th class="border border-slate-800 px-2 py-2 text-left">Jenis</th>
+              <th class="border border-slate-800 px-2 py-2 text-left">Uraian</th>
+              <th class="border border-slate-800 px-2 py-2 text-right">Total (Rp)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((r, i) => `
+              <tr>
+                <td class="border border-slate-800 px-2 py-1.5 text-center">${i + 1}</td>
+                <td class="border border-slate-800 px-2 py-1.5 whitespace-nowrap">${escapeHtml(r.tanggal)}</td>
+                <td class="border border-slate-800 px-2 py-1.5 font-semibold whitespace-nowrap">${escapeHtml(r.noBukti)}</td>
+                <td class="border border-slate-800 px-2 py-1.5">${escapeHtml(r.jenis)}</td>
+                <td class="border border-slate-800 px-2 py-1.5">${escapeHtml(r.uraian)}</td>
+                <td class="border border-slate-800 px-2 py-1.5 text-right tabular-nums whitespace-nowrap">${formatRp(r.total)}</td>
+              </tr>
+            `).join('')}
+            <tr class="bg-slate-100 font-extrabold">
+              <td colspan="5" class="border border-slate-800 px-2 py-2 text-right">TOTAL KESELURUHAN</td>
+              <td class="border border-slate-800 px-2 py-2 text-right tabular-nums whitespace-nowrap">${formatRp(totalAll)}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="grid grid-cols-2 gap-8 text-center text-xs mt-12">
+          <div>
+            <div>Mengetahui,</div>
+            <div class="font-semibold">Kepala Sekolah</div>
+            <div class="h-16"></div>
+            <div class="font-bold underline">${escapeHtml(state.profil.kepsek || '(...........................)')}</div>
+            <div>NIP. ${escapeHtml(state.profil.nipKepsek || '-')}</div>
+          </div>
+          <div>
+            <div>${escapeHtml(state.kop.kota || 'Tempat')}, ${new Date().toISOString().slice(0, 10)}</div>
+            <div class="font-semibold">Bendahara BOS</div>
+            <div class="h-16"></div>
+            <div class="font-bold underline">${escapeHtml(state.profil.bendahara || '(...........................)')}</div>
+            <div>NIP. ${escapeHtml(state.profil.nipBendahara || '-')}</div>
+          </div>
+        </div>
+      `;
+      document.getElementById('print-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
     // =========================================================
     // 5. ARSIP BOS
     // =========================================================
     function renderArsip(el) {
       el.innerHTML = `
         <div class="space-y-4">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-lg font-extrabold text-slate-900">Arsip BOS</h3>
               <p class="text-xs text-slate-500">Simpan rekap LPJ dan tautan dokumen per triwulan.</p>
             </div>
-            <button id="btn-add-arsip" class="px-4 py-2 bg-tealbrand-600 hover:bg-tealbrand-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5">
-              <i data-lucide="plus" class="w-4 h-4"></i> Tambah Arsip
-            </button>
+            <div class="flex gap-2">
+              <button id="btn-print-arsip" class="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-400/50 rounded-lg text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="printer" class="w-4 h-4"></i> Cetak Arsip A4
+              </button>
+              <button id="btn-add-arsip" class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-white rounded-lg text-xs font-bold flex items-center gap-1.5">
+                <i data-lucide="plus" class="w-4 h-4"></i> Tambah Arsip
+              </button>
+            </div>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             ${state.arsip.length === 0 ? `
@@ -1308,7 +1472,7 @@
             ` : state.arsip.map(a => `
               <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex items-start justify-between gap-3">
                 <div>
-                  <span class="px-2 py-0.5 rounded-full bg-tealbrand-50 text-tealbrand-700 text-[10px] font-bold">${escapeHtml(a.periode)}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-cyan-50 text-cyan-700 text-[10px] font-bold">${escapeHtml(a.periode)}</span>
                   <h4 class="font-bold text-slate-900 text-sm mt-1.5">${escapeHtml(a.judul)}</h4>
                   <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(a.keterangan || '-')}</p>
                   <div class="text-[11px] text-slate-400 mt-2">Tanggal: ${escapeHtml(a.tanggal)}</div>
@@ -1320,6 +1484,23 @@
         </div>
       `;
 
+      document.getElementById('btn-print-arsip').onclick = () => {
+        if (!state.arsip.length) { showToast('Belum ada data arsip untuk dicetak.', 'warning'); return; }
+        document.getElementById('print-modal-title').textContent = `Cetak A4: Daftar Arsip BOS TA ${state.tahunAnggaran}`;
+        document.getElementById('print-area').innerHTML = `
+          ${getKopSuratHtml()}
+          <div class="text-center mb-5"><div class="text-sm font-extrabold uppercase underline">Daftar Arsip LPJ Dana BOS TA ${escapeHtml(state.tahunAnggaran)}</div></div>
+          <table class="w-full text-xs border-collapse border border-slate-800">
+            <thead><tr class="bg-slate-100"><th class="border border-slate-800 px-2 py-2">No</th><th class="border border-slate-800 px-2 py-2 text-left">Judul Arsip</th><th class="border border-slate-800 px-2 py-2">Periode</th><th class="border border-slate-800 px-2 py-2">Tanggal</th><th class="border border-slate-800 px-2 py-2 text-left">Keterangan</th></tr></thead>
+            <tbody>
+              ${state.arsip.map((a, i) => `<tr><td class="border border-slate-800 px-2 py-1.5 text-center">${i + 1}</td><td class="border border-slate-800 px-2 py-1.5 font-semibold">${escapeHtml(a.judul)}</td><td class="border border-slate-800 px-2 py-1.5 text-center">${escapeHtml(a.periode)}</td><td class="border border-slate-800 px-2 py-1.5 text-center">${escapeHtml(a.tanggal)}</td><td class="border border-slate-800 px-2 py-1.5">${escapeHtml(a.keterangan || '-')}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        `;
+        document.getElementById('print-modal').classList.remove('hidden');
+        lucide.createIcons();
+      };
+
       document.getElementById('btn-add-arsip').addEventListener('click', () => {
         openModal('Tambah Arsip BOS', `
           <form id="form-arsip" class="space-y-3 text-xs">
@@ -1327,7 +1508,7 @@
             <div><label class="block font-semibold mb-1">Periode</label><select name="periode" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50"><option>Triwulan 1</option><option>Triwulan 2</option><option>Triwulan 3</option><option>Triwulan 4</option></select></div>
             <div><label class="block font-semibold mb-1">Tanggal</label><input name="tanggal" type="date" value="${new Date().toISOString().slice(0, 10)}" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50"></div>
             <div><label class="block font-semibold mb-1">Keterangan / Status</label><textarea name="keterangan" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50"></textarea></div>
-            <button type="submit" class="w-full py-2.5 bg-tealbrand-600 text-white font-bold rounded-xl">Simpan Arsip</button>
+            <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-white font-bold rounded-xl">Simpan Arsip</button>
           </form>
         `);
         document.getElementById('form-arsip').addEventListener('submit', async (e) => {
@@ -1353,11 +1534,11 @@
         <div class="space-y-4">
           <div class="flex items-center justify-between">
             <div><h3 class="text-lg font-extrabold text-slate-900">Master Penyedia</h3><p class="text-xs text-slate-500">Daftar toko/vendor rekanan sekolah.</p></div>
-            <button id="btn-add-penyedia" class="px-4 py-2 bg-tealbrand-600 hover:bg-tealbrand-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5"><i data-lucide="plus" class="w-4 h-4"></i> Tambah Penyedia</button>
+            <button id="btn-add-penyedia" class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-white rounded-lg text-xs font-bold flex items-center gap-1.5"><i data-lucide="plus" class="w-4 h-4"></i> Tambah Penyedia</button>
           </div>
           <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
             <table class="w-full text-xs text-left">
-              <thead class="bg-tealbrand-600 text-white font-semibold">
+              <thead class="bg-gradient-to-r from-slate-900 to-cyan-900 text-cyan-100 font-semibold">
                 <tr><th class="px-4 py-3">Nama Penyedia</th><th class="px-4 py-3">Pimpinan</th><th class="px-4 py-3">NPWP</th><th class="px-4 py-3">Telepon</th><th class="px-4 py-3">Alamat</th><th class="px-4 py-3 text-center">Aksi</th></tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
@@ -1385,7 +1566,7 @@
             <input name="npwp" placeholder="NPWP" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50">
             <input name="telepon" placeholder="No. Telepon" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50">
             <textarea name="alamat" rows="2" placeholder="Alamat Lengkap" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50"></textarea>
-            <button type="submit" class="w-full py-2.5 bg-tealbrand-600 text-white font-bold rounded-xl">Simpan Penyedia</button>
+            <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-white font-bold rounded-xl">Simpan Penyedia</button>
           </form>
         `);
         document.getElementById('form-py').onsubmit = async (e) => {
@@ -1408,11 +1589,11 @@
         <div class="space-y-4">
           <div class="flex items-center justify-between">
             <div><h3 class="text-lg font-extrabold text-slate-900">Master Penerima Honor</h3><p class="text-xs text-slate-500">Daftar penerima honorarium & SPPD.</p></div>
-            <button id="btn-add-honor" class="px-4 py-2 bg-tealbrand-600 hover:bg-tealbrand-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5"><i data-lucide="plus" class="w-4 h-4"></i> Tambah Penerima</button>
+            <button id="btn-add-honor" class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-white rounded-lg text-xs font-bold flex items-center gap-1.5"><i data-lucide="plus" class="w-4 h-4"></i> Tambah Penerima</button>
           </div>
           <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
             <table class="w-full text-xs text-left">
-              <thead class="bg-tealbrand-600 text-white font-semibold">
+              <thead class="bg-gradient-to-r from-slate-900 to-cyan-900 text-cyan-100 font-semibold">
                 <tr><th class="px-4 py-3">Nama Lengkap</th><th class="px-4 py-3">NIP / NIK</th><th class="px-4 py-3">Jabatan</th><th class="px-4 py-3">Golongan</th><th class="px-4 py-3">No. Rekening</th><th class="px-4 py-3 text-center">Aksi</th></tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
@@ -1440,7 +1621,7 @@
             <input name="jabatan" placeholder="Jabatan" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50">
             <input name="golongan" placeholder="Golongan (opsional)" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50">
             <input name="rekening" placeholder="Nomor Rekening & Nama Bank" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50">
-            <button type="submit" class="w-full py-2.5 bg-tealbrand-600 text-white font-bold rounded-xl">Simpan Penerima</button>
+            <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-white font-bold rounded-xl">Simpan Penerima</button>
           </form>
         `);
         document.getElementById('form-hn').onsubmit = async (e) => {
@@ -1463,9 +1644,9 @@
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 md:p-6 max-w-3xl space-y-5">
           <div>
             <h3 class="text-base font-extrabold text-slate-900">Pengaturan Kop Surat</h3>
-            <p class="text-xs text-slate-500">Digunakan otomatis pada cetakan Kwitansi, Model A2, Nota Pesanan, BAST, Honor, SPPD, dan Invoice.</p>
+            <p class="text-xs text-slate-500">Digunakan otomatis pada seluruh cetakan dokumen A4.</p>
           </div>
-          <div class="border-2 border-dashed border-slate-200 rounded-xl p-4 bg-slate-50 flex items-center justify-between gap-3">
+          <div class="border-2 border-dashed border-cyan-300 rounded-xl p-4 bg-slate-50 flex items-center justify-between gap-3">
             <div class="w-14 h-14 shrink-0 flex items-center justify-center rounded-lg bg-white border border-slate-200 overflow-hidden">
               ${state.kop.logoDinas ? `<img src="${state.kop.logoDinas}" alt="Logo Dinas" class="max-h-12 max-w-12 object-contain" />` : `<span class="text-[9px] text-slate-400 text-center leading-tight px-1">Logo Dinas</span>`}
             </div>
@@ -1487,7 +1668,7 @@
                 <div class="text-[11px] text-slate-500">PNG/JPG, maks 500 KB</div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <label class="cursor-pointer px-3 py-1.5 bg-tealbrand-600 hover:bg-tealbrand-700 text-white rounded-lg font-semibold">
+                <label class="cursor-pointer px-3 py-1.5 bg-cyan-600 hover:bg-cyan-700 text-white rounded-lg font-semibold">
                   Upload
                   <input id="input-logo-dinas" type="file" accept="image/*" class="hidden" />
                 </label>
@@ -1500,7 +1681,7 @@
                 <div class="text-[11px] text-slate-500">PNG/JPG, maks 500 KB</div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <label class="cursor-pointer px-3 py-1.5 bg-tealbrand-600 hover:bg-tealbrand-700 text-white rounded-lg font-semibold">
+                <label class="cursor-pointer px-3 py-1.5 bg-cyan-600 hover:bg-cyan-700 text-white rounded-lg font-semibold">
                   Upload
                   <input id="input-logo-sekolah" type="file" accept="image/*" class="hidden" />
                 </label>
@@ -1531,7 +1712,7 @@
               <input name="kota" value="${escapeHtml(state.kop.kota)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50">
             </div>
             <div class="md:col-span-2">
-              <button type="submit" class="px-5 py-2.5 bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-bold rounded-xl shadow-sm flex items-center gap-2">
+              <button type="submit" class="px-5 py-2.5 bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-white font-bold rounded-xl neon-glow flex items-center gap-2">
                 <i data-lucide="save" class="w-4 h-4"></i> Simpan Pengaturan Kop
               </button>
             </div>
@@ -1563,23 +1744,13 @@
       handleLogoUpload('input-logo-sekolah', 'logoSekolah', 'Logo Satpendik');
 
       const btnHapusDinas = document.getElementById('btn-hapus-logo-dinas');
-      if (btnHapusDinas) btnHapusDinas.onclick = () => {
-        state.kop.logoDinas = '';
-        renderKop(el); lucide.createIcons();
-      };
+      if (btnHapusDinas) btnHapusDinas.onclick = () => { state.kop.logoDinas = ''; renderKop(el); lucide.createIcons(); };
       const btnHapusSekolah = document.getElementById('btn-hapus-logo-sekolah');
-      if (btnHapusSekolah) btnHapusSekolah.onclick = () => {
-        state.kop.logoSekolah = '';
-        renderKop(el); lucide.createIcons();
-      };
+      if (btnHapusSekolah) btnHapusSekolah.onclick = () => { state.kop.logoSekolah = ''; renderKop(el); lucide.createIcons(); };
 
       document.getElementById('form-kop').onsubmit = async (e) => {
         e.preventDefault();
-        const formVals = Object.fromEntries(new FormData(e.target).entries());
-        state.kop = {
-          ...state.kop,
-          ...formVals
-        };
+        state.kop = { ...state.kop, ...Object.fromEntries(new FormData(e.target).entries()) };
         await saveDocSingle('pengaturan_kop', state.kop);
         showToast('Pengaturan kop berhasil disimpan.');
         renderKop(el); lucide.createIcons();
@@ -1592,7 +1763,7 @@
     function renderOperator(el) {
       if (!currentUser || currentUser.role !== 'admin') {
         el.innerHTML = `
-          <div class="max-w-xl mx-auto bg-white rounded-xl border border-amber-200 bg-amber-50 p-6 text-center text-xs text-amber-900 font-semibold">
+          <div class="max-w-xl mx-auto bg-amber-50 rounded-xl border border-amber-200 p-6 text-center text-xs text-amber-900 font-semibold">
             Menu ini hanya dapat diakses oleh <strong>Admin (Bendahara)</strong> untuk mengelola akun Operator.
           </div>
         `;
@@ -1606,13 +1777,13 @@
               <h3 class="text-lg font-extrabold text-slate-900">Kelola Akun Operator</h3>
               <p class="text-xs text-slate-500">Buat username &amp; password untuk Operator/Staf (tersimpan di koleksi Firestore <code>users</code>).</p>
             </div>
-            <button id="btn-add-operator" class="px-4 py-2 bg-tealbrand-600 hover:bg-tealbrand-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 self-start sm:self-auto">
+            <button id="btn-add-operator" class="px-4 py-2 bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 self-start sm:self-auto">
               <i data-lucide="user-plus" class="w-4 h-4"></i> Tambah Operator
             </button>
           </div>
           <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
             <table class="w-full text-xs text-left">
-              <thead class="bg-tealbrand-600 text-white font-semibold">
+              <thead class="bg-gradient-to-r from-slate-900 to-cyan-900 text-cyan-100 font-semibold">
                 <tr>
                   <th class="px-4 py-3">Nama Operator</th>
                   <th class="px-4 py-3">Username</th>
@@ -1628,7 +1799,7 @@
                     <td class="px-4 py-3 font-bold text-slate-800">${escapeHtml(u.nama || '-')}</td>
                     <td class="px-4 py-3 font-semibold text-tealbrand-700">${escapeHtml(u.username)}</td>
                     <td class="px-4 py-3 font-mono text-slate-600">${escapeHtml(u.password)}</td>
-                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full bg-tealbrand-50 text-tealbrand-700 text-[10px] font-bold uppercase">${escapeHtml(u.role || 'user')}</span></td>
+                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full bg-cyan-50 text-cyan-700 text-[10px] font-bold uppercase">${escapeHtml(u.role || 'user')}</span></td>
                     <td class="px-4 py-3 text-center">
                       <button data-del-user="${u.id}" class="p-1.5 text-red-500 hover:bg-red-50 rounded-lg" title="Hapus Operator">
                         <i data-lucide="trash-2" class="w-4 h-4"></i>
@@ -1645,19 +1816,10 @@
       document.getElementById('btn-add-operator').onclick = () => {
         openModal('Tambah Akun Operator', `
           <form id="form-add-operator" class="space-y-3 text-xs">
-            <div>
-              <label class="block font-semibold mb-1">Nama Lengkap Operator</label>
-              <input name="nama" required placeholder="Contoh: Rina Sari" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50">
-            </div>
-            <div>
-              <label class="block font-semibold mb-1">Username (untuk Login)</label>
-              <input name="username" required placeholder="operator2" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50">
-            </div>
-            <div>
-              <label class="block font-semibold mb-1">Password</label>
-              <input name="password" type="text" required placeholder="Minimal 6 karakter" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50">
-            </div>
-            <button type="submit" class="w-full py-2.5 bg-tealbrand-600 hover:bg-tealbrand-700 text-white font-bold rounded-xl">Simpan Akun Operator</button>
+            <div><label class="block font-semibold mb-1">Nama Lengkap Operator</label><input name="nama" required placeholder="Contoh: Rina Sari" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50"></div>
+            <div><label class="block font-semibold mb-1">Username (untuk Login)</label><input name="username" required placeholder="operator2" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50"></div>
+            <div><label class="block font-semibold mb-1">Password</label><input name="password" type="text" required placeholder="Minimal 6 karakter" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50"></div>
+            <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-white font-bold rounded-xl">Simpan Akun Operator</button>
           </form>
         `);
         document.getElementById('form-add-operator').onsubmit = async (e) => {
@@ -1698,7 +1860,7 @@
       el.innerHTML = `
         <div class="max-w-2xl mx-auto bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
           <div class="text-center space-y-2">
-            <div class="w-16 h-16 mx-auto rounded-2xl bg-tealbrand-50 text-tealbrand-600 flex items-center justify-center">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-cyan-100 to-fuchsia-100 text-cyan-700 flex items-center justify-center">
               <i data-lucide="refresh-cw" class="w-8 h-8"></i>
             </div>
             <div>
@@ -1712,8 +1874,8 @@
             <p class="text-[11px] text-slate-500">Masukkan URL Vercel aplikasi Anda. Saat tombol <strong>Update Otomatis</strong> diklik, aplikasi akan langsung memuat versi terbaru dari URL tersebut.</p>
             <div class="flex flex-col sm:flex-row gap-2">
               <input id="input-vercel-url" type="url" value="${escapeHtml(state.updateUrl || '')}" placeholder="https://nama-aplikasi.vercel.app"
-                class="flex-1 px-3 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-tealbrand-500" />
-              <button id="btn-save-vercel-url" type="button" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-lg flex items-center justify-center gap-1.5 shrink-0">
+                class="flex-1 px-3 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+              <button id="btn-save-vercel-url" type="button" class="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-cyan-300 font-bold rounded-lg flex items-center justify-center gap-1.5 shrink-0">
                 <i data-lucide="save" class="w-3.5 h-3.5"></i> Simpan Link
               </button>
             </div>
@@ -1724,7 +1886,7 @@
           </div>
 
           <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <button id="btn-auto-update-vercel" type="button" class="w-full sm:w-auto px-5 py-2.5 bg-tealbrand-600 hover:bg-tealbrand-700 text-white text-xs font-bold rounded-xl shadow-sm flex items-center justify-center gap-2">
+            <button id="btn-auto-update-vercel" type="button" class="w-full sm:w-auto px-5 py-2.5 bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-white text-xs font-bold rounded-xl neon-glow flex items-center justify-center gap-2">
               <i data-lucide="rocket" class="w-4 h-4"></i> Update Otomatis Sekarang
             </button>
             <button id="btn-cek-update" type="button" class="w-full sm:w-auto px-5 py-2.5 bg-white hover:bg-slate-50 text-tealbrand-700 border border-tealbrand-600 text-xs font-bold rounded-xl flex items-center justify-center gap-2">
@@ -1736,10 +1898,7 @@
 
       document.getElementById('btn-save-vercel-url').onclick = async () => {
         const urlVal = document.getElementById('input-vercel-url').value.trim();
-        if (!urlVal) {
-          showToast('Link Vercel tidak boleh kosong.', 'warning');
-          return;
-        }
+        if (!urlVal) { showToast('Link Vercel tidak boleh kosong.', 'warning'); return; }
         state.updateUrl = urlVal;
         try {
           await saveDocSingle('profil_sekolah', { ...state.profil, updateUrl: urlVal });
@@ -1751,16 +1910,10 @@
 
       document.getElementById('btn-auto-update-vercel').onclick = () => {
         const rawUrl = document.getElementById('input-vercel-url').value.trim() || state.updateUrl;
-        if (!rawUrl) {
-          showToast('Masukkan link Vercel terlebih dahulu.', 'warning');
-          return;
-        }
+        if (!rawUrl) { showToast('Masukkan link Vercel terlebih dahulu.', 'warning'); return; }
         const sep = rawUrl.includes('?') ? '&' : '?';
-        const finalUrl = `${rawUrl}${sep}update=${Date.now()}`;
         showToast('Memuat versi terbaru dari Vercel...');
-        setTimeout(() => {
-          window.location.href = finalUrl;
-        }, 600);
+        setTimeout(() => { window.location.href = `${rawUrl}${sep}update=${Date.now()}`; }, 600);
       };
 
       document.getElementById('btn-cek-update').onclick = () => {
