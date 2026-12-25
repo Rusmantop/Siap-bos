@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>Aku Lapor Bos - Sistem Administrasi Dana BOS</title>
 
-  <!-- PWA Manifest (Data URI 1 File) -->
-  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Aku%20Lapor%20Bos%20-%20Sistem%20Administrasi%20Dana%20BOS%22%2C%22short_name%22%3A%22Aku%20Lapor%20Bos%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230F172A%22%2C%22theme_color%22%3A%22%2306B6D4%22%7D" />
+  <!-- PWA Manifest Unik (Anti-Bentrok dengan Paket Lama) -->
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22id%22%3A%22aku-lapor-bos-v240-app%22%2C%22name%22%3A%22Aku%20Lapor%20Bos%20v2.4.0%22%2C%22short_name%22%3A%22AkuLaporBos%22%2C%22start_url%22%3A%22.%2F%3Fapp%3Daku-lapor-bos-v240%22%2C%22scope%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230F172A%22%2C%22theme_color%22%3A%22%2306B6D4%22%7D" />
   <meta name="theme-color" content="#06B6D4" />
 
   <!-- Fonts & Icons -->
@@ -62,7 +65,6 @@
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #0F172A; }
     ::-webkit-scrollbar-thumb { background: #06B6D4; border-radius: 999px; }
@@ -118,7 +120,7 @@
           </svg>
         </div>
         <h1 class="text-2xl font-extrabold tracking-tight neon-text">Aku Lapor Bos</h1>
-        <p class="text-xs text-cyan-100 mt-1">Sistem Administrasi Dana BOS • v2.3.0</p>
+        <p class="text-xs text-cyan-100 mt-1">Sistem Administrasi Dana BOS • v2.4.0</p>
         <div id="login-preview-badge" class="hidden mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-amber-950 text-[11px] font-bold">
           <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i> MODE PREVIEW (Data Sementara)
         </div>
@@ -291,7 +293,7 @@
       <!-- Footer Info -->
       <div class="p-4 border-t border-cyan-500/25 text-[11px] text-cyan-100/90 space-y-2 shrink-0">
         <div>
-          <div class="font-bold text-cyan-300">Aku Lapor Bos v2.3.0</div>
+          <div class="font-bold text-cyan-300">Aku Lapor Bos v2.4.0</div>
           <div id="sidebar-user-info" class="truncate text-slate-300">Admin</div>
         </div>
         <button id="btn-logout-sidebar" class="w-full py-2 px-3 rounded-lg bg-gradient-to-r from-rose-600 to-fuchsia-600 hover:from-rose-500 hover:to-fuchsia-500 text-white font-semibold flex items-center justify-center gap-2 transition-all">
@@ -321,7 +323,7 @@
             <option value="2027" class="text-slate-900 bg-white">TA 2027</option>
           </select>
           <span class="hidden lg:inline-flex items-center px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-[11px] font-semibold text-cyan-100">
-            Aku Lapor Bos versi 2.3.0
+            Aku Lapor Bos versi 2.4.0
           </span>
           <button id="btn-logout-mobile" class="md:hidden w-9 h-9 flex items-center justify-center rounded-lg bg-fuchsia-500/25 hover:bg-fuchsia-500/40 border border-fuchsia-400/40 transition-all" title="Keluar">
             <i data-lucide="log-out" class="w-4 h-4"></i>
@@ -375,10 +377,11 @@
   </div>
 
   <!-- =========================================================
-       MAIN SCRIPT (MODULE: FIREBASE + DUAL-MODE + PWA)
+       MAIN SCRIPT (MODULE: FIREBASE + DUAL-MODE + PWA AUTO UPDATE)
   ========================================================== -->
   <script type="module">
     // KONFIGURASI APLIKASI
+    const APP_VERSION = '2.4.0';
     const IS_PREVIEW = false; // Ubah menjadi false SAAT DEPLOY / PUBLISH agar terhubung murni ke Firebase tanpa data dummy
 
     // PASTE FIREBASE CONFIG ANDA DI SINI
@@ -397,16 +400,38 @@
       getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // Service Worker Dinamis (PWA 1 File)
+    // Service Worker Dinamis (PWA 1 File + Auto Update & Anti-Bentrok Cache)
     if ('serviceWorker' in navigator) {
       const swCode = `
-        self.addEventListener('install', (e) => self.skipWaiting());
-        self.addEventListener('activate', (e) => self.clients.claim());
-        self.addEventListener('fetch', (e) => {});
+        const SW_VERSION = 'aku-lapor-bos-v${APP_VERSION}';
+        self.addEventListener('install', (e) => {
+          self.skipWaiting();
+        });
+        self.addEventListener('activate', (e) => {
+          e.waitUntil(
+            caches.keys().then((keys) =>
+              Promise.all(keys.filter((k) => k !== SW_VERSION).map((k) => caches.delete(k)))
+            ).then(() => self.clients.claim())
+          );
+        });
+        self.addEventListener('fetch', (e) => {
+          e.respondWith(fetch(e.request, { cache: 'no-store' }).catch(() => caches.match(e.request)));
+        });
       `;
       const swBlob = new Blob([swCode], { type: 'application/javascript' });
       const swUrl = URL.createObjectURL(swBlob);
-      navigator.serviceWorker.register(swUrl).catch(() => {});
+      navigator.serviceWorker.register(swUrl).then((reg) => {
+        reg.update().catch(() => {});
+        reg.addEventListener('updatefound', () => {
+          const newWorker = reg.installing;
+          if (!newWorker) return;
+          newWorker.addEventListener('statechange', () => {
+            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              window.location.reload();
+            }
+          });
+        });
+      }).catch(() => {});
     }
 
     // Inisialisasi Firebase hanya saat IS_PREVIEW === false
@@ -614,7 +639,6 @@
       inputLoginId.placeholder = 'operator';
     });
 
-    // Toggle Lihat / Sembunyikan Password pada Login
     document.getElementById('btn-toggle-password').addEventListener('click', () => {
       const passInput = document.getElementById('login-password');
       const icon = document.getElementById('icon-toggle-password');
@@ -757,7 +781,6 @@
 
       el.innerHTML = `
         <div class="space-y-5">
-          <!-- Hero Welcome -->
           <div class="bg-gradient-to-r from-slate-900 via-cyan-800 to-fuchsia-800 rounded-2xl p-6 text-white neon-glow flex flex-col md:flex-row md:items-center justify-between gap-4 border border-cyan-400/40">
             <div>
               <div class="text-xs text-cyan-200 font-semibold">Selamat Datang di Aku Lapor Bos • TA ${escapeHtml(state.tahunAnggaran)}</div>
@@ -774,7 +797,6 @@
             </div>
           </div>
 
-          <!-- KPI Cards -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="bg-white rounded-xl p-4 border border-cyan-200 shadow-sm">
               <div class="flex items-center justify-between text-slate-500 text-xs font-medium">
@@ -806,7 +828,6 @@
             </div>
           </div>
 
-          <!-- Transaksi Terbaru -->
           <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
             <div class="px-5 py-4 flex items-center justify-between border-b border-slate-100">
               <h4 class="font-bold text-slate-900 text-sm">Transaksi Terbaru (TA ${escapeHtml(state.tahunAnggaran)})</h4>
@@ -1080,7 +1101,6 @@
 
       el.innerHTML = `
         <div class="space-y-4">
-          <!-- Header & Action -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 class="text-lg font-extrabold text-slate-900">Daftar Transaksi</h3>
@@ -1114,7 +1134,6 @@
             </div>
           </div>
 
-          <!-- 3 KPI Cards -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm">
               <div class="text-xs text-slate-500 font-medium">Total Transaksi</div>
@@ -1131,7 +1150,6 @@
             </div>
           </div>
 
-          <!-- Toolbar Search, Periode, Dropdown Cetak Dokumen -->
           <div class="bg-white rounded-xl p-3.5 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 flex-1">
               <div class="relative flex-1 max-w-sm">
@@ -1140,7 +1158,6 @@
                   class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500" />
               </div>
 
-              <!-- Dropdown Cetak Dokumen -->
               <div class="relative">
                 <button id="btn-dropdown-cetak" type="button" class="w-full sm:w-auto px-4 py-2 bg-gradient-to-r from-slate-900 to-cyan-800 hover:from-slate-800 hover:to-cyan-700 text-cyan-200 rounded-lg text-xs font-bold flex items-center justify-center gap-2 shadow-sm">
                   <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak Dokumen <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
@@ -1172,7 +1189,6 @@
             </div>
           </div>
 
-          <!-- Data Table -->
           <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
             <div class="overflow-x-auto">
               <table class="w-full text-xs text-left">
@@ -1854,7 +1870,7 @@
     }
 
     // =========================================================
-    // 9. SUBMENU PENGATURAN: CEK PEMBARUAN (DENGAN LINK VERCEL)
+    // 9. SUBMENU PENGATURAN: CEK PEMBARUAN (LINK GITHUB / VERCEL)
     // =========================================================
     function renderPembaruan(el) {
       el.innerHTML = `
@@ -1864,14 +1880,14 @@
               <i data-lucide="refresh-cw" class="w-8 h-8"></i>
             </div>
             <div>
-              <h3 class="text-xl font-extrabold text-slate-900">Aku Lapor Bos v2.3.0</h3>
+              <h3 class="text-xl font-extrabold text-slate-900">Aku Lapor Bos v${APP_VERSION}</h3>
               <p class="text-xs text-slate-500 mt-1">Status Mode: <strong>${IS_PREVIEW ? 'Mode Preview (In-Memory)' : 'Mode Produksi (Firebase Firestore)'}</strong></p>
             </div>
           </div>
 
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs">
-            <label class="block font-bold text-slate-800">Link Deploy Vercel (Untuk Update Otomatis)</label>
-            <p class="text-[11px] text-slate-500">Masukkan URL Vercel aplikasi Anda. Saat tombol <strong>Update Otomatis</strong> diklik, aplikasi akan langsung memuat versi terbaru dari URL tersebut.</p>
+            <label class="block font-bold text-slate-800">Link Deploy Vercel / GitHub (Update Otomatis Tanpa Hapus APK Lama)</label>
+            <p class="text-[11px] text-slate-500">Masukkan URL Vercel atau GitHub Pages aplikasi Anda. Saat tombol <strong>Update Otomatis</strong> diklik, aplikasi akan membersihkan cache dan memuat versi terbaru langsung dari URL tersebut tanpa bentrok paket APK.</p>
             <div class="flex flex-col sm:flex-row gap-2">
               <input id="input-vercel-url" type="url" value="${escapeHtml(state.updateUrl || '')}" placeholder="https://nama-aplikasi.vercel.app"
                 class="flex-1 px-3 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500" />
@@ -1881,8 +1897,10 @@
             </div>
           </div>
 
-          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold text-center">
-            Aplikasi Anda sudah siap terhubung ke deployment Vercel terbaru (v2.3.0).
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs space-y-1">
+            <div class="font-bold">Info Anti-Bentrok APK &amp; PWA:</div>
+            <p>• ID PWA Unik: <code>aku-lapor-bos-v240-app</code> (aman berdampingan dengan versi lama).</p>
+            <p>• Untuk update APK lama tanpa hapus data: cukup <strong>push kode ke GitHub/Vercel</strong> lalu klik <strong>Update Otomatis</strong> di bawah ini.</p>
           </div>
 
           <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -1898,21 +1916,27 @@
 
       document.getElementById('btn-save-vercel-url').onclick = async () => {
         const urlVal = document.getElementById('input-vercel-url').value.trim();
-        if (!urlVal) { showToast('Link Vercel tidak boleh kosong.', 'warning'); return; }
+        if (!urlVal) { showToast('Link Vercel/GitHub tidak boleh kosong.', 'warning'); return; }
         state.updateUrl = urlVal;
         try {
           await saveDocSingle('profil_sekolah', { ...state.profil, updateUrl: urlVal });
-          showToast('Link Vercel berhasil disimpan.');
+          showToast('Link Vercel/GitHub berhasil disimpan.');
         } catch (err) {
           showToast('Gagal menyimpan link: ' + err.message, 'error');
         }
       };
 
-      document.getElementById('btn-auto-update-vercel').onclick = () => {
+      document.getElementById('btn-auto-update-vercel').onclick = async () => {
         const rawUrl = document.getElementById('input-vercel-url').value.trim() || state.updateUrl;
-        if (!rawUrl) { showToast('Masukkan link Vercel terlebih dahulu.', 'warning'); return; }
+        if (!rawUrl) { showToast('Masukkan link Vercel/GitHub terlebih dahulu.', 'warning'); return; }
+        if ('caches' in window) {
+          try {
+            const keys = await caches.keys();
+            await Promise.all(keys.map(k => caches.delete(k)));
+          } catch {}
+        }
         const sep = rawUrl.includes('?') ? '&' : '?';
-        showToast('Memuat versi terbaru dari Vercel...');
+        showToast('Membersihkan cache & memuat versi terbaru...');
         setTimeout(() => { window.location.href = `${rawUrl}${sep}update=${Date.now()}`; }, 600);
       };
 
