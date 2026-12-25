@@ -1,0 +1,24 @@
+name: Auto Bump App Version
+​on:
+push:
+branches:
+- master
+paths:
+- 'index.html'
+​permissions:
+contents: write
+​jobs:
+bump:
+runs-on: ubuntu-latest
+steps:
+- name: Checkout repo
+uses: actions/checkout@v4
+​- name: Update app-version otomatis
+run: |
+NEW_VER="5.0.$(date +%Y%m%d%H%M)"
+sed -i -E "s/<meta name="app-version" content="[^"]+"/<meta name="app-version" content="$NEW_VER"/" index.html
+git config user.name "github-actions[bot]"
+git config user.email "github-actions[bot]@users.noreply.github.com"
+git add index.html
+git commit -m "Auto update versi ke $NEW_VER [skip ci]" || exit 0
+git push
