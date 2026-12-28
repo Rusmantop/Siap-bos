@@ -103,7 +103,7 @@
 <body class="min-h-screen antialiased">
 
   <!-- Toast Container -->
-  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+  <div id="toast-container" class="fixed top-4 right-4 z-[120] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
   <!-- =========================================================
        LOGIN SCREEN (HYBRID: ADMIN FIREBASE AUTH / OPERATOR)
@@ -113,10 +113,17 @@
       <div class="bg-gradient-to-r from-cyan-600 via-tealbrand-600 to-fuchsia-600 px-6 py-7 text-white text-center relative">
         <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-slate-950 shadow-lg mb-3 p-1.5 border border-cyan-300/60 neon-glow">
           <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo BOS">
+            <defs>
+              <linearGradient id="bosGradLogin" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#22D3EE"/>
+                <stop offset="50%" stop-color="#A855F7"/>
+                <stop offset="100%" stop-color="#F43F5E"/>
+              </linearGradient>
+            </defs>
             <rect width="64" height="64" rx="14" fill="#0F172A"/>
-            <path d="M12 24L32 13L52 24L32 35L12 24Z" fill="#22D3EE"/>
-            <path d="M20 29V39C20 42.5 25.5 46 32 46C38.5 46 44 42.5 44 39V29L32 35.5L20 29Z" fill="#E879F9"/>
-            <text x="32" y="57" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="800" letter-spacing="1.5">BOS</text>
+            <path d="M12 24L32 13L52 24L32 35L12 24Z" fill="url(#bosGradLogin)"/>
+            <path d="M20 29V39C20 42.5 25.5 46 32 46C38.5 46 44 42.5 44 39V29L32 35.5L20 29Z" fill="#34D399"/>
+            <text x="32" y="57" text-anchor="middle" fill="#FDE047" font-family="Inter, sans-serif" font-size="11" font-weight="800" letter-spacing="1.5">BOS</text>
           </svg>
         </div>
         <h1 class="text-2xl font-extrabold tracking-tight neon-text">Aku Lapor Bos</h1>
@@ -142,7 +149,7 @@
             <label id="label-login-id" class="block text-xs font-semibold text-slate-700 mb-1.5">Email Admin</label>
             <div class="relative">
               <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-              <input id="login-id" type="text" required placeholder="admin@siapbos.id"
+              <input id="login-id" data-no-float="true" type="text" required placeholder="admin@siapbos.id"
                 class="w-full pl-9 pr-3 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-cyan-400" />
             </div>
           </div>
@@ -151,7 +158,7 @@
             <label class="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
             <div class="relative">
               <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-              <input id="login-password" type="password" required placeholder="Masukkan password"
+              <input id="login-password" data-no-float="true" type="password" required placeholder="Masukkan password"
                 class="w-full pl-9 pr-10 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-cyan-400" />
               <button id="btn-toggle-password" type="button" title="Lihat/Sembunyikan Password"
                 class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-tealbrand-600 transition-colors">
@@ -194,10 +201,17 @@
           <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-xl bg-slate-950 border border-cyan-400/60 neon-glow flex items-center justify-center p-0.5 shrink-0">
               <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Logo BOS">
+                <defs>
+                  <linearGradient id="bosGradSide" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#22D3EE"/>
+                    <stop offset="50%" stop-color="#A855F7"/>
+                    <stop offset="100%" stop-color="#F43F5E"/>
+                  </linearGradient>
+                </defs>
                 <rect width="64" height="64" rx="14" fill="#0F172A"/>
-                <path d="M12 24L32 13L52 24L32 35L12 24Z" fill="#22D3EE"/>
-                <path d="M20 29V39C20 42.5 25.5 46 32 46C38.5 46 44 42.5 44 39V29L32 35.5L20 29Z" fill="#E879F9"/>
-                <text x="32" y="57" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="800" letter-spacing="1.5">BOS</text>
+                <path d="M12 24L32 13L52 24L32 35L12 24Z" fill="url(#bosGradSide)"/>
+                <path d="M20 29V39C20 42.5 25.5 46 32 46C38.5 46 44 42.5 44 39V29L32 35.5L20 29Z" fill="#34D399"/>
+                <text x="32" y="57" text-anchor="middle" fill="#FDE047" font-family="Inter, sans-serif" font-size="11" font-weight="800" letter-spacing="1.5">BOS</text>
               </svg>
             </div>
             <div>
@@ -210,34 +224,34 @@
           </button>
         </div>
 
-        <!-- Menu Items -->
+        <!-- Menu Items (Ikon Warna-Warni) -->
         <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1 text-sm font-medium">
           <button data-nav="dashboard" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all">
-            <span class="w-7 h-7 rounded-lg bg-cyan-100 text-cyan-600 flex items-center justify-center shrink-0 shadow-xs">
+            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-cyan-400 to-sky-600 text-white flex items-center justify-center shrink-0 shadow-sm">
               <i data-lucide="home" class="w-4 h-4"></i>
             </span>
             <span>Dashboard</span>
           </button>
           <button data-nav="profil" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all">
-            <span class="w-7 h-7 rounded-lg bg-violet-100 text-violet-600 flex items-center justify-center shrink-0 shadow-xs">
+            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-400 to-purple-600 text-white flex items-center justify-center shrink-0 shadow-sm">
               <i data-lucide="school" class="w-4 h-4"></i>
             </span>
             <span>Profil Sekolah</span>
           </button>
           <button data-nav="import" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all">
-            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 shadow-xs">
+            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-emerald-400 to-green-600 text-white flex items-center justify-center shrink-0 shadow-sm">
               <i data-lucide="file-up" class="w-4 h-4"></i>
             </span>
             <span>Import ARKAS</span>
           </button>
           <button data-nav="transaksi" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all">
-            <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 shadow-xs">
+            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shrink-0 shadow-sm">
               <i data-lucide="receipt" class="w-4 h-4"></i>
             </span>
             <span>Daftar Transaksi</span>
           </button>
           <button data-nav="arsip" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all">
-            <span class="w-7 h-7 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center shrink-0 shadow-xs">
+            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-rose-400 to-red-600 text-white flex items-center justify-center shrink-0 shadow-sm">
               <i data-lucide="archive" class="w-4 h-4"></i>
             </span>
             <span>Arsip BOS</span>
@@ -247,7 +261,7 @@
           <div class="pt-1">
             <button id="btn-toggle-pengaturan" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-cyan-50 hover:bg-white/10 transition-all">
               <span class="flex items-center gap-3">
-                <span class="w-7 h-7 rounded-lg bg-fuchsia-100 text-fuchsia-600 flex items-center justify-center shrink-0 shadow-xs">
+                <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-fuchsia-400 to-pink-600 text-white flex items-center justify-center shrink-0 shadow-sm">
                   <i data-lucide="settings" class="w-4 h-4"></i>
                 </span>
                 <span>Pengaturan</span>
@@ -256,31 +270,31 @@
             </button>
             <div id="submenu-pengaturan" class="mt-1 ml-4 pl-3 border-l border-cyan-500/30 space-y-1">
               <button data-nav="penyedia" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs transition-all">
-                <span class="w-6 h-6 rounded-md bg-cyan-100 text-cyan-600 flex items-center justify-center shrink-0">
+                <span class="w-6 h-6 rounded-md bg-gradient-to-br from-cyan-400 to-teal-600 text-white flex items-center justify-center shrink-0">
                   <i data-lucide="store" class="w-3.5 h-3.5"></i>
                 </span>
                 <span>Penyedia</span>
               </button>
               <button data-nav="honor" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs transition-all">
-                <span class="w-6 h-6 rounded-md bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+                <span class="w-6 h-6 rounded-md bg-gradient-to-br from-indigo-400 to-blue-600 text-white flex items-center justify-center shrink-0">
                   <i data-lucide="users" class="w-3.5 h-3.5"></i>
                 </span>
                 <span>Penerima Honor</span>
               </button>
               <button data-nav="kop" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs transition-all">
-                <span class="w-6 h-6 rounded-md bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                <span class="w-6 h-6 rounded-md bg-gradient-to-br from-pink-400 to-rose-600 text-white flex items-center justify-center shrink-0">
                   <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
                 </span>
                 <span>Pengaturan Kop</span>
               </button>
               <button data-nav="operator" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs transition-all">
-                <span class="w-6 h-6 rounded-md bg-lime-100 text-lime-700 flex items-center justify-center shrink-0">
+                <span class="w-6 h-6 rounded-md bg-gradient-to-br from-lime-400 to-emerald-600 text-white flex items-center justify-center shrink-0">
                   <i data-lucide="user-cog" class="w-3.5 h-3.5"></i>
                 </span>
                 <span>Akun Operator</span>
               </button>
               <button data-nav="pembaruan" class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs transition-all">
-                <span class="w-6 h-6 rounded-md bg-teal-100 text-teal-600 flex items-center justify-center shrink-0">
+                <span class="w-6 h-6 rounded-md bg-gradient-to-br from-teal-400 to-cyan-600 text-white flex items-center justify-center shrink-0">
                   <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                 </span>
                 <span>Cek Pembaruan</span>
@@ -337,6 +351,35 @@
   </div>
 
   <!-- =========================================================
+       FLOATING INPUT EDITOR (RESPONSIF HP / TABLET / PC / IFP)
+  ========================================================== -->
+  <div id="floating-input-modal" class="hidden fixed inset-0 z-[110] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 md:p-10">
+    <div class="w-full max-w-[95vw] sm:max-w-lg md:max-w-xl xl:max-w-2xl bg-white text-slate-900 rounded-2xl shadow-2xl border-2 border-cyan-400 overflow-hidden">
+      <div class="px-5 py-3.5 bg-gradient-to-r from-slate-900 via-cyan-900 to-fuchsia-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="keyboard" class="w-4 h-4 text-cyan-300"></i>
+          <h4 id="floating-input-label" class="text-sm sm:text-base font-extrabold tracking-tight">Edit Kolom</h4>
+        </div>
+        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/15 text-cyan-100">Mode Input Fokus</span>
+      </div>
+      <div class="p-4 sm:p-6 space-y-4">
+        <div id="floating-input-container"></div>
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 pt-1">
+          <button id="btn-float-back" type="button" class="py-2.5 sm:py-3 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali
+          </button>
+          <button id="btn-float-clear" type="button" class="py-2.5 sm:py-3 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all">
+            <i data-lucide="trash-2" class="w-4 h-4"></i> Hapus
+          </button>
+          <button id="btn-float-save" type="button" class="py-2.5 sm:py-3 px-3 rounded-xl bg-gradient-to-r from-cyan-500 to-fuchsia-600 hover:from-cyan-400 hover:to-fuchsia-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md transition-all">
+            <i data-lucide="check" class="w-4 h-4"></i> Simpan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
        MODAL OVERLAY (GENERIC FORM / DETAIL)
   ========================================================== -->
   <div id="modal-overlay" class="hidden fixed inset-0 z-[70] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
@@ -377,7 +420,7 @@
   </div>
 
   <!-- =========================================================
-       MAIN SCRIPT (MODULE: FIREBASE + DUAL-MODE + PWA AUTO UPDATE)
+       MAIN SCRIPT (MODULE: FIREBASE + DUAL-MODE + PWA + TTD CLEANER)
   ========================================================== -->
   <script type="module">
     // KONFIGURASI APLIKASI
@@ -454,7 +497,8 @@
       tahunAnggaran: '2026',
       profil: {
         namaSekolah: '', npsn: '', alamat: '',
-        kepsek: '', nipKepsek: '', bendahara: '', nipBendahara: ''
+        kepsek: '', nipKepsek: '', bendahara: '', nipBendahara: '',
+        ttdKepsek: '', ttdBendahara: ''
       },
       kop: {
         instansi: '', dinas: '', alamatKop: '', telepon: '', kota: '',
@@ -477,7 +521,9 @@
         kepsek: 'Drs. Budi Santoso, M.Pd',
         nipKepsek: '19700101 199503 1 002',
         bendahara: 'Siti Aminah, S.Pd',
-        nipBendahara: '19820514 200801 2 011'
+        nipBendahara: '19820514 200801 2 011',
+        ttdKepsek: '',
+        ttdBendahara: ''
       };
       state.kop = {
         instansi: 'PEMERINTAH KABUPATEN SLEMAN',
@@ -509,19 +555,104 @@
     }
 
     // =========================================================
-    // HELPERS
+    // HELPERS + AUTO REMOVE BACKGROUND TTD (CANVAS)
     // =========================================================
     const formatRp = (num) => 'Rp ' + Number(num || 0).toLocaleString('id-ID');
     const escapeHtml = (str) => String(str ?? '').replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
 
     function showToast(msg, type = 'success') {
       const box = document.getElementById('toast-container');
-      const color = type === 'error' ? 'bg-red-600' : type === 'warning' ? 'bg-amber-500 text-amber-950' : 'bg-gradient-to-r from-cyan-600 to-fuchsia-600';
+      const color = type === 'error' ? 'bg-red-600' : type === 'warning' ? 'bg-amber-500 text-amber-950' : type === 'info' ? 'bg-slate-800 border border-cyan-400/60' : 'bg-gradient-to-r from-cyan-600 to-fuchsia-600';
       const el = document.createElement('div');
       el.className = `${color} text-white px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 pointer-events-auto transition-all`;
       el.innerHTML = `<span>${escapeHtml(msg)}</span>`;
       box.appendChild(el);
       setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2800);
+    }
+
+    // Hapus background foto tanda tangan agar hanya tersisa goresan rapi (PNG transparan)
+    function processSignatureImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 500;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+
+            const imgData = ctx.getImageData(0, 0, w, h);
+            const d = imgData.data;
+
+            // Estimasi rata-rata tingkat kecerahan kertas dari piksel terang
+            let sumLuma = 0;
+            let count = 0;
+            for (let i = 0; i < d.length; i += 16) {
+              const l = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+              if (l > 140) { sumLuma += l; count++; }
+            }
+            const bgLuma = count > 0 ? sumLuma / count : 230;
+            const cutoff = Math.min(220, Math.max(145, bgLuma - 38));
+
+            for (let i = 0; i < d.length; i += 4) {
+              const r = d[i], g = d[i + 1], b = d[i + 2];
+              const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+              if (luma >= cutoff) {
+                d[i + 3] = 0; // transparan penuh untuk background kertas
+              } else {
+                // Pertajam goresan tinta biru gelap / hitam agar rapi di kertas A4
+                const strength = Math.min(1, (cutoff - luma) / 55);
+                d[i] = Math.round(r * 0.25);
+                d[i + 1] = Math.round(g * 0.28);
+                d[i + 2] = Math.round(b * 0.45);
+                d[i + 3] = Math.round(255 * Math.pow(strength, 0.7));
+              }
+            }
+            ctx.putImageData(imgData, 0, 0);
+
+            // Auto-crop ruang kosong di sekeliling goresan TTD
+            let minX = w, minY = h, maxX = 0, maxY = 0, found = false;
+            for (let y = 0; y < h; y++) {
+              for (let x = 0; x < w; x++) {
+                if (d[(y * w + x) * 4 + 3] > 20) {
+                  found = true;
+                  if (x < minX) minX = x;
+                  if (x > maxX) maxX = x;
+                  if (y < minY) minY = y;
+                  if (y > maxY) maxY = y;
+                }
+              }
+            }
+            if (!found) {
+              resolve(canvas.toDataURL('image/png'));
+              return;
+            }
+            const pad = 6;
+            minX = Math.max(0, minX - pad);
+            minY = Math.max(0, minY - pad);
+            maxX = Math.min(w - 1, maxX + pad);
+            maxY = Math.min(h - 1, maxY + pad);
+
+            const cw = maxX - minX + 1;
+            const ch = maxY - minY + 1;
+            const cropCanvas = document.createElement('canvas');
+            cropCanvas.width = cw;
+            cropCanvas.height = ch;
+            cropCanvas.getContext('2d').drawImage(canvas, minX, minY, cw, ch, 0, 0, cw, ch);
+            resolve(cropCanvas.toDataURL('image/png'));
+          };
+          img.onerror = () => reject(new Error('Gagal membaca gambar TTD.'));
+          img.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error('Gagal membaca file.'));
+        reader.readAsDataURL(file);
+      });
     }
 
     function openModal(title, htmlContent) {
@@ -553,6 +684,98 @@
         </div>
       `;
     }
+
+    function getSignatureBlockHtml(tanggalStr) {
+      return `
+        <div class="grid grid-cols-2 gap-8 text-center text-xs mt-12">
+          <div>
+            <div>Mengetahui,</div>
+            <div class="font-semibold">Kepala Sekolah</div>
+            <div class="h-20 flex items-center justify-center my-1">
+              ${state.profil.ttdKepsek ? `<img src="${state.profil.ttdKepsek}" alt="TTD Kepala Sekolah" class="max-h-20 max-w-[160px] object-contain mx-auto" />` : ''}
+            </div>
+            <div class="font-bold underline">${escapeHtml(state.profil.kepsek || '(...........................)')}</div>
+            <div>NIP. ${escapeHtml(state.profil.nipKepsek || '-')}</div>
+          </div>
+          <div>
+            <div>${escapeHtml(state.kop.kota || 'Tempat')}, ${escapeHtml(tanggalStr)}</div>
+            <div class="font-semibold">Bendahara BOS</div>
+            <div class="h-20 flex items-center justify-center my-1">
+              ${state.profil.ttdBendahara ? `<img src="${state.profil.ttdBendahara}" alt="TTD Bendahara BOS" class="max-h-20 max-w-[160px] object-contain mx-auto" />` : ''}
+            </div>
+            <div class="font-bold underline">${escapeHtml(state.profil.bendahara || '(...........................)')}</div>
+            <div>NIP. ${escapeHtml(state.profil.nipBendahara || '-')}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // FLOATING INPUT EDITOR (HP / TABLET / PC / PAPAN INTERAKTIF)
+    // =========================================================
+    let activeFloatTarget = null;
+    const floatModal = document.getElementById('floating-input-modal');
+    const floatLabel = document.getElementById('floating-input-label');
+    const floatContainer = document.getElementById('floating-input-container');
+
+    function openFloatingEditor(el) {
+      activeFloatTarget = el;
+      const isTextarea = el.tagName === 'TEXTAREA';
+      const labelEl = el.closest('div')?.querySelector('label');
+      const labelText = el.getAttribute('data-label') || (labelEl ? labelEl.textContent.trim() : '') || el.placeholder || el.name || 'Edit Kolom';
+      floatLabel.textContent = labelText;
+
+      if (isTextarea) {
+        floatContainer.innerHTML = `<textarea id="floating-input-field" rows="4" placeholder="${escapeHtml(el.placeholder || 'Ketik di sini...')}"
+          class="w-full px-4 py-3 text-sm sm:text-base rounded-xl border-2 border-slate-200 bg-slate-50 focus:bg-white focus:border-cyan-500 focus:outline-none leading-relaxed"></textarea>`;
+      } else {
+        const inputType = ['number', 'date', 'url', 'email'].includes(el.type) ? el.type : 'text';
+        floatContainer.innerHTML = `<input id="floating-input-field" type="${inputType}" placeholder="${escapeHtml(el.placeholder || 'Ketik di sini...')}"
+          class="w-full px-4 py-3.5 text-sm sm:text-base rounded-xl border-2 border-slate-200 bg-slate-50 focus:bg-white focus:border-cyan-500 focus:outline-none font-medium" />`;
+      }
+
+      const field = document.getElementById('floating-input-field');
+      field.value = el.value || '';
+      floatModal.classList.remove('hidden');
+      lucide.createIcons();
+      setTimeout(() => {
+        field.focus();
+        if (!isTextarea && field.type === 'text') {
+          field.setSelectionRange(field.value.length, field.value.length);
+        }
+      }, 60);
+    }
+
+    function closeFloatingEditor() {
+      floatModal.classList.add('hidden');
+      activeFloatTarget = null;
+    }
+
+    document.getElementById('btn-float-back').addEventListener('click', closeFloatingEditor);
+    document.getElementById('btn-float-clear').addEventListener('click', () => {
+      const field = document.getElementById('floating-input-field');
+      if (field) { field.value = ''; field.focus(); }
+    });
+    document.getElementById('btn-float-save').addEventListener('click', () => {
+      const field = document.getElementById('floating-input-field');
+      if (activeFloatTarget && field) {
+        activeFloatTarget.value = field.value;
+        activeFloatTarget.dispatchEvent(new Event('input', { bubbles: true }));
+        activeFloatTarget.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      closeFloatingEditor();
+    });
+
+    // Delegasi klik global pada kolom input/textarea agar membuka Form Mengambang di tengah
+    document.addEventListener('click', (e) => {
+      const t = e.target;
+      if (!(t instanceof HTMLInputElement || t instanceof HTMLTextAreaElement)) return;
+      if (t.id === 'floating-input-field') return;
+      if (t.dataset.noFloat === 'true') return;
+      if (['file', 'checkbox', 'radio', 'hidden', 'submit', 'button', 'date'].includes(t.type)) return;
+      if (t.closest('#login-screen')) return;
+      openFloatingEditor(t);
+    });
 
     // =========================================================
     // FIRESTORE CRUD ABSTRACTION (STRICT DUAL-MODE)
@@ -873,50 +1096,125 @@
     };
 
     // =========================================================
-    // 2. PROFIL SEKOLAH
+    // 2. PROFIL SEKOLAH + UPLOAD TTD KEPSEK & BENDAHARA (AUTO-CLEAN)
     // =========================================================
     function renderProfil(el) {
       el.innerHTML = `
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 md:p-6 max-w-3xl">
-          <h3 class="text-base font-extrabold text-slate-900 mb-1">Profil Sekolah</h3>
-          <p class="text-xs text-slate-500 mb-5">Data ini akan otomatis digunakan pada seluruh dokumen cetak BOS A4.</p>
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 md:p-6 max-w-3xl space-y-6">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 mb-1">Profil Sekolah &amp; Tanda Tangan Digital</h3>
+            <p class="text-xs text-slate-500">Data sekolah &amp; goresan TTD otomatis terpasang rapi presisi pada seluruh dokumen cetak BOS A4.</p>
+          </div>
+
           <form id="form-profil" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
             <div class="md:col-span-2">
               <label class="block font-semibold text-slate-700 mb-1">Nama Sekolah</label>
-              <input name="namaSekolah" value="${escapeHtml(state.profil.namaSekolah)}" required class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none" />
+              <input name="namaSekolah" value="${escapeHtml(state.profil.namaSekolah)}" required class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none cursor-pointer" />
             </div>
             <div>
               <label class="block font-semibold text-slate-700 mb-1">NPSN</label>
-              <input name="npsn" value="${escapeHtml(state.profil.npsn)}" required class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none" />
+              <input name="npsn" value="${escapeHtml(state.profil.npsn)}" required class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none cursor-pointer" />
             </div>
             <div>
               <label class="block font-semibold text-slate-700 mb-1">Alamat Sekolah</label>
-              <input name="alamat" value="${escapeHtml(state.profil.alamat)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none" />
+              <input name="alamat" value="${escapeHtml(state.profil.alamat)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none cursor-pointer" />
             </div>
             <div>
               <label class="block font-semibold text-slate-700 mb-1">Nama Kepala Sekolah</label>
-              <input name="kepsek" value="${escapeHtml(state.profil.kepsek)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none" />
+              <input name="kepsek" value="${escapeHtml(state.profil.kepsek)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none cursor-pointer" />
             </div>
             <div>
               <label class="block font-semibold text-slate-700 mb-1">NIP Kepala Sekolah</label>
-              <input name="nipKepsek" value="${escapeHtml(state.profil.nipKepsek)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none" />
+              <input name="nipKepsek" value="${escapeHtml(state.profil.nipKepsek)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none cursor-pointer" />
             </div>
             <div>
               <label class="block font-semibold text-slate-700 mb-1">Nama Bendahara BOS</label>
-              <input name="bendahara" value="${escapeHtml(state.profil.bendahara)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none" />
+              <input name="bendahara" value="${escapeHtml(state.profil.bendahara)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none cursor-pointer" />
             </div>
             <div>
               <label class="block font-semibold text-slate-700 mb-1">NIP Bendahara BOS</label>
-              <input name="nipBendahara" value="${escapeHtml(state.profil.nipBendahara)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none" />
+              <input name="nipBendahara" value="${escapeHtml(state.profil.nipBendahara)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-cyan-500 outline-none cursor-pointer" />
             </div>
+
+            <!-- Upload TTD Auto-Clean Background -->
+            <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+              <div class="p-4 rounded-xl border border-cyan-200 bg-cyan-50/40 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-bold text-slate-800">TTD Kepala Sekolah</div>
+                    <div class="text-[10px] text-slate-500">Background dihapus otomatis (transparan)</div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <label class="cursor-pointer px-3 py-1.5 bg-cyan-600 hover:bg-cyan-700 text-white rounded-lg font-semibold">
+                      Upload
+                      <input id="input-ttd-kepsek" type="file" accept="image/*" class="hidden" />
+                    </label>
+                    ${state.profil.ttdKepsek ? `<button id="btn-hapus-ttd-kepsek" type="button" class="px-2 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg font-semibold">Hapus</button>` : ''}
+                  </div>
+                </div>
+                <div class="h-20 rounded-lg bg-white border border-dashed border-cyan-300 flex items-center justify-center p-2">
+                  ${state.profil.ttdKepsek
+                    ? `<img src="${state.profil.ttdKepsek}" alt="TTD Kepsek" class="max-h-16 max-w-full object-contain" />`
+                    : `<span class="text-[10px] text-slate-400">Belum ada TTD Kepala Sekolah</span>`}
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl border border-fuchsia-200 bg-fuchsia-50/40 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="font-bold text-slate-800">TTD Bendahara BOS</div>
+                    <div class="text-[10px] text-slate-500">Background dihapus otomatis (transparan)</div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <label class="cursor-pointer px-3 py-1.5 bg-fuchsia-600 hover:bg-fuchsia-700 text-white rounded-lg font-semibold">
+                      Upload
+                      <input id="input-ttd-bendahara" type="file" accept="image/*" class="hidden" />
+                    </label>
+                    ${state.profil.ttdBendahara ? `<button id="btn-hapus-ttd-bendahara" type="button" class="px-2 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg font-semibold">Hapus</button>` : ''}
+                  </div>
+                </div>
+                <div class="h-20 rounded-lg bg-white border border-dashed border-fuchsia-300 flex items-center justify-center p-2">
+                  ${state.profil.ttdBendahara
+                    ? `<img src="${state.profil.ttdBendahara}" alt="TTD Bendahara" class="max-h-16 max-w-full object-contain" />`
+                    : `<span class="text-[10px] text-slate-400">Belum ada TTD Bendahara BOS</span>`}
+                </div>
+              </div>
+            </div>
+
             <div class="md:col-span-2 pt-2">
               <button type="submit" class="px-5 py-2.5 bg-gradient-to-r from-cyan-500 to-fuchsia-600 hover:from-cyan-400 hover:to-fuchsia-500 text-white font-bold rounded-xl neon-glow flex items-center gap-2">
-                <i data-lucide="save" class="w-4 h-4"></i> Simpan Profil Sekolah
+                <i data-lucide="save" class="w-4 h-4"></i> Simpan Profil &amp; TTD
               </button>
             </div>
           </form>
         </div>
       `;
+
+      const bindTtdUpload = (inputId, key, label) => {
+        const inp = document.getElementById(inputId);
+        if (!inp) return;
+        inp.onchange = async (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          showToast(`Membersihkan background ${label}...`, 'info');
+          try {
+            const cleanDataUrl = await processSignatureImage(file);
+            state.profil[key] = cleanDataUrl;
+            showToast(`${label} berhasil dibersihkan! Klik "Simpan Profil & TTD".`);
+            renderProfil(el); lucide.createIcons();
+          } catch (err) {
+            showToast(err.message, 'error');
+          }
+        };
+      };
+
+      bindTtdUpload('input-ttd-kepsek', 'ttdKepsek', 'TTD Kepala Sekolah');
+      bindTtdUpload('input-ttd-bendahara', 'ttdBendahara', 'TTD Bendahara BOS');
+
+      const delKep = document.getElementById('btn-hapus-ttd-kepsek');
+      if (delKep) delKep.onclick = () => { state.profil.ttdKepsek = ''; renderProfil(el); lucide.createIcons(); };
+      const delBen = document.getElementById('btn-hapus-ttd-bendahara');
+      if (delBen) delBen.onclick = () => { state.profil.ttdBendahara = ''; renderProfil(el); lucide.createIcons(); };
 
       document.getElementById('form-profil').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -924,7 +1222,7 @@
         state.profil = { ...state.profil, ...Object.fromEntries(fd.entries()) };
         try {
           await saveDocSingle('profil_sekolah', state.profil);
-          showToast('Profil sekolah berhasil disimpan.');
+          showToast('Profil sekolah & TTD berhasil disimpan.');
         } catch (err) {
           showToast('Gagal menyimpan profil: ' + err.message, 'error');
         }
@@ -1154,8 +1452,8 @@
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 flex-1">
               <div class="relative flex-1 max-w-sm">
                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                <input id="input-search-trx" value="${escapeHtml(trxSearch)}" placeholder="Cari transaksi..."
-                  class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+                <input id="input-search-trx" data-label="Cari Transaksi" value="${escapeHtml(trxSearch)}" placeholder="Cari transaksi..."
+                  class="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500 cursor-pointer" />
               </div>
 
               <div class="relative">
@@ -1237,8 +1535,6 @@
         trxSearch = e.target.value;
         renderTransaksi(el);
         lucide.createIcons();
-        const inp = document.getElementById('input-search-trx');
-        inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
       });
 
       document.getElementById('select-periode-trx').addEventListener('change', (e) => {
@@ -1299,7 +1595,7 @@
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block font-semibold mb-1">No Bukti</label>
-              <input name="noBukti" required placeholder="BPU25" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50">
+              <input name="noBukti" required placeholder="BPU25" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
             </div>
             <div>
               <label class="block font-semibold mb-1">Tanggal</label>
@@ -1326,16 +1622,16 @@
           </div>
           <div>
             <label class="block font-semibold mb-1">Penyedia / Toko</label>
-            <input name="penyedia" list="list-penyedia" placeholder="Ketik atau pilih penyedia" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50">
+            <input name="penyedia" list="list-penyedia" placeholder="Ketik atau pilih penyedia" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
             <datalist id="list-penyedia">${penyediaOpts}</datalist>
           </div>
           <div>
             <label class="block font-semibold mb-1">Uraian Kegiatan / Belanja</label>
-            <textarea name="uraian" rows="2" required class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50"></textarea>
+            <textarea name="uraian" rows="2" required class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer"></textarea>
           </div>
           <div>
             <label class="block font-semibold mb-1">Total Nilai (Rp)</label>
-            <input name="total" type="number" min="0" required class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50">
+            <input name="total" type="number" min="0" required class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
           </div>
           <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-white font-bold rounded-xl">Simpan Transaksi</button>
         </form>
@@ -1383,22 +1679,7 @@
           <tr><td class="py-2 px-3 font-semibold bg-slate-50">Tanggal Transaksi</td><td class="py-2 px-3">: ${escapeHtml(trx.tanggal)}</td></tr>
         </table>
 
-        <div class="grid grid-cols-2 gap-8 text-center text-xs mt-14">
-          <div>
-            <div>Mengetahui,</div>
-            <div class="font-semibold">Kepala Sekolah</div>
-            <div class="h-20"></div>
-            <div class="font-bold underline">${escapeHtml(state.profil.kepsek || '(...........................)')}</div>
-            <div>NIP. ${escapeHtml(state.profil.nipKepsek || '-')}</div>
-          </div>
-          <div>
-            <div>${escapeHtml(state.kop.kota || 'Tempat')}, ${escapeHtml(trx.tanggal)}</div>
-            <div class="font-semibold">Bendahara BOS</div>
-            <div class="h-20"></div>
-            <div class="font-bold underline">${escapeHtml(state.profil.bendahara || '(...........................)')}</div>
-            <div>NIP. ${escapeHtml(state.profil.nipBendahara || '-')}</div>
-          </div>
-        </div>
+        ${getSignatureBlockHtml(trx.tanggal)}
       `;
       document.getElementById('print-modal').classList.remove('hidden');
       lucide.createIcons();
@@ -1441,22 +1722,7 @@
             </tr>
           </tbody>
         </table>
-        <div class="grid grid-cols-2 gap-8 text-center text-xs mt-12">
-          <div>
-            <div>Mengetahui,</div>
-            <div class="font-semibold">Kepala Sekolah</div>
-            <div class="h-16"></div>
-            <div class="font-bold underline">${escapeHtml(state.profil.kepsek || '(...........................)')}</div>
-            <div>NIP. ${escapeHtml(state.profil.nipKepsek || '-')}</div>
-          </div>
-          <div>
-            <div>${escapeHtml(state.kop.kota || 'Tempat')}, ${new Date().toISOString().slice(0, 10)}</div>
-            <div class="font-semibold">Bendahara BOS</div>
-            <div class="h-16"></div>
-            <div class="font-bold underline">${escapeHtml(state.profil.bendahara || '(...........................)')}</div>
-            <div>NIP. ${escapeHtml(state.profil.nipBendahara || '-')}</div>
-          </div>
-        </div>
+        ${getSignatureBlockHtml(new Date().toISOString().slice(0, 10))}
       `;
       document.getElementById('print-modal').classList.remove('hidden');
       lucide.createIcons();
@@ -1506,12 +1772,13 @@
         document.getElementById('print-area').innerHTML = `
           ${getKopSuratHtml()}
           <div class="text-center mb-5"><div class="text-sm font-extrabold uppercase underline">Daftar Arsip LPJ Dana BOS TA ${escapeHtml(state.tahunAnggaran)}</div></div>
-          <table class="w-full text-xs border-collapse border border-slate-800">
+          <table class="w-full text-xs border-collapse border border-slate-800 mb-6">
             <thead><tr class="bg-slate-100"><th class="border border-slate-800 px-2 py-2">No</th><th class="border border-slate-800 px-2 py-2 text-left">Judul Arsip</th><th class="border border-slate-800 px-2 py-2">Periode</th><th class="border border-slate-800 px-2 py-2">Tanggal</th><th class="border border-slate-800 px-2 py-2 text-left">Keterangan</th></tr></thead>
             <tbody>
               ${state.arsip.map((a, i) => `<tr><td class="border border-slate-800 px-2 py-1.5 text-center">${i + 1}</td><td class="border border-slate-800 px-2 py-1.5 font-semibold">${escapeHtml(a.judul)}</td><td class="border border-slate-800 px-2 py-1.5 text-center">${escapeHtml(a.periode)}</td><td class="border border-slate-800 px-2 py-1.5 text-center">${escapeHtml(a.tanggal)}</td><td class="border border-slate-800 px-2 py-1.5">${escapeHtml(a.keterangan || '-')}</td></tr>`).join('')}
             </tbody>
           </table>
+          ${getSignatureBlockHtml(new Date().toISOString().slice(0, 10))}
         `;
         document.getElementById('print-modal').classList.remove('hidden');
         lucide.createIcons();
@@ -1520,10 +1787,10 @@
       document.getElementById('btn-add-arsip').addEventListener('click', () => {
         openModal('Tambah Arsip BOS', `
           <form id="form-arsip" class="space-y-3 text-xs">
-            <div><label class="block font-semibold mb-1">Judul Arsip</label><input name="judul" required class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50"></div>
+            <div><label class="block font-semibold mb-1">Judul Arsip</label><input name="judul" required class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer"></div>
             <div><label class="block font-semibold mb-1">Periode</label><select name="periode" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50"><option>Triwulan 1</option><option>Triwulan 2</option><option>Triwulan 3</option><option>Triwulan 4</option></select></div>
             <div><label class="block font-semibold mb-1">Tanggal</label><input name="tanggal" type="date" value="${new Date().toISOString().slice(0, 10)}" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50"></div>
-            <div><label class="block font-semibold mb-1">Keterangan / Status</label><textarea name="keterangan" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50"></textarea></div>
+            <div><label class="block font-semibold mb-1">Keterangan / Status</label><textarea name="keterangan" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer"></textarea></div>
             <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-white font-bold rounded-xl">Simpan Arsip</button>
           </form>
         `);
@@ -1577,11 +1844,11 @@
       document.getElementById('btn-add-penyedia').onclick = () => {
         openModal('Tambah Penyedia', `
           <form id="form-py" class="space-y-3 text-xs">
-            <input name="nama" required placeholder="Nama Toko / CV / PT" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50">
-            <input name="pimpinan" placeholder="Nama Pimpinan" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50">
-            <input name="npwp" placeholder="NPWP" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50">
-            <input name="telepon" placeholder="No. Telepon" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50">
-            <textarea name="alamat" rows="2" placeholder="Alamat Lengkap" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50"></textarea>
+            <input name="nama" required placeholder="Nama Toko / CV / PT" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+            <input name="pimpinan" placeholder="Nama Pimpinan" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+            <input name="npwp" placeholder="NPWP" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+            <input name="telepon" placeholder="No. Telepon" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+            <textarea name="alamat" rows="2" placeholder="Alamat Lengkap" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer"></textarea>
             <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-white font-bold rounded-xl">Simpan Penyedia</button>
           </form>
         `);
@@ -1632,11 +1899,11 @@
       document.getElementById('btn-add-honor').onclick = () => {
         openModal('Tambah Penerima Honor', `
           <form id="form-hn" class="space-y-3 text-xs">
-            <input name="nama" required placeholder="Nama Lengkap + Gelar" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50">
-            <input name="nip" placeholder="NIP / NIK" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50">
-            <input name="jabatan" placeholder="Jabatan" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50">
-            <input name="golongan" placeholder="Golongan (opsional)" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50">
-            <input name="rekening" placeholder="Nomor Rekening & Nama Bank" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50">
+            <input name="nama" required placeholder="Nama Lengkap + Gelar" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+            <input name="nip" placeholder="NIP / NIK" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+            <input name="jabatan" placeholder="Jabatan" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+            <input name="golongan" placeholder="Golongan (opsional)" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
+            <input name="rekening" placeholder="Nomor Rekening & Nama Bank" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
             <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-white font-bold rounded-xl">Simpan Penerima</button>
           </form>
         `);
@@ -1709,23 +1976,23 @@
           <form id="form-kop" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
             <div class="md:col-span-2">
               <label class="block font-semibold mb-1">Baris 1 (Instansi Daerah)</label>
-              <input name="instansi" value="${escapeHtml(state.kop.instansi)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50">
+              <input name="instansi" value="${escapeHtml(state.kop.instansi)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
             </div>
             <div class="md:col-span-2">
               <label class="block font-semibold mb-1">Baris 2 (Nama Dinas)</label>
-              <input name="dinas" value="${escapeHtml(state.kop.dinas)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50">
+              <input name="dinas" value="${escapeHtml(state.kop.dinas)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
             </div>
             <div class="md:col-span-2">
               <label class="block font-semibold mb-1">Alamat pada Kop</label>
-              <input name="alamatKop" value="${escapeHtml(state.kop.alamatKop)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50">
+              <input name="alamatKop" value="${escapeHtml(state.kop.alamatKop)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
             </div>
             <div>
               <label class="block font-semibold mb-1">Telepon / Email</label>
-              <input name="telepon" value="${escapeHtml(state.kop.telepon)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50">
+              <input name="telepon" value="${escapeHtml(state.kop.telepon)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
             </div>
             <div>
               <label class="block font-semibold mb-1">Kota (Untuk Tanggal Tanda Tangan)</label>
-              <input name="kota" value="${escapeHtml(state.kop.kota)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50">
+              <input name="kota" value="${escapeHtml(state.kop.kota)}" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer">
             </div>
             <div class="md:col-span-2">
               <button type="submit" class="px-5 py-2.5 bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-white font-bold rounded-xl neon-glow flex items-center gap-2">
@@ -1832,9 +2099,9 @@
       document.getElementById('btn-add-operator').onclick = () => {
         openModal('Tambah Akun Operator', `
           <form id="form-add-operator" class="space-y-3 text-xs">
-            <div><label class="block font-semibold mb-1">Nama Lengkap Operator</label><input name="nama" required placeholder="Contoh: Rina Sari" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50"></div>
-            <div><label class="block font-semibold mb-1">Username (untuk Login)</label><input name="username" required placeholder="operator2" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50"></div>
-            <div><label class="block font-semibold mb-1">Password</label><input name="password" type="text" required placeholder="Minimal 6 karakter" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50"></div>
+            <div><label class="block font-semibold mb-1">Nama Lengkap Operator</label><input name="nama" required placeholder="Contoh: Rina Sari" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer"></div>
+            <div><label class="block font-semibold mb-1">Username (untuk Login)</label><input name="username" required placeholder="operator2" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer"></div>
+            <div><label class="block font-semibold mb-1">Password</label><input name="password" type="text" required placeholder="Minimal 6 karakter" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 cursor-pointer"></div>
             <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-fuchsia-600 text-white font-bold rounded-xl">Simpan Akun Operator</button>
           </form>
         `);
@@ -1887,10 +2154,10 @@
 
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3 text-xs">
             <label class="block font-bold text-slate-800">Link Deploy Vercel / GitHub (Update Otomatis Tanpa Hapus APK Lama)</label>
-            <p class="text-[11px] text-slate-500">Masukkan URL Vercel atau GitHub Pages aplikasi Anda. Saat tombol <strong>Update Otomatis</strong> diklik, aplikasi akan membersihkan cache dan memuat versi terbaru langsung dari URL tersebut tanpa bentrok paket APK.</p>
+            <p class="text-[11px] text-slate-500">Masukkan URL Vercel atau GitHub Pages aplikasi Anda. Saat tombol <strong>Update Otomatis</strong> diklik, aplikasi akan memeriksa apakah ada versi terbaru.</p>
             <div class="flex flex-col sm:flex-row gap-2">
-              <input id="input-vercel-url" type="url" value="${escapeHtml(state.updateUrl || '')}" placeholder="https://nama-aplikasi.vercel.app"
-                class="flex-1 px-3 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+              <input id="input-vercel-url" data-label="Link Deploy Vercel / GitHub" type="url" value="${escapeHtml(state.updateUrl || '')}" placeholder="https://nama-aplikasi.vercel.app"
+                class="flex-1 px-3 py-2.5 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-cyan-500 cursor-pointer" />
               <button id="btn-save-vercel-url" type="button" class="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-cyan-300 font-bold rounded-lg flex items-center justify-center gap-1.5 shrink-0">
                 <i data-lucide="save" class="w-3.5 h-3.5"></i> Simpan Link
               </button>
@@ -1936,7 +2203,6 @@
           let hasUpdate = false;
           let latestVersion = APP_VERSION;
 
-          // Coba ambil file HTML terbaru dari URL Vercel/GitHub untuk mengecek APP_VERSION
           const res = await fetch(`${rawUrl}${sep}check=${Date.now()}`, { cache: 'no-store' });
           if (res.ok) {
             const text = await res.text();
@@ -1952,7 +2218,6 @@
             return;
           }
 
-          // Jika ada update tersedia, tampilkan modal konfirmasi
           openModal('Update Tersedia', `
             <div class="space-y-4 text-xs text-slate-700">
               <div class="p-3.5 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-950 flex items-start gap-2.5">
@@ -1981,7 +2246,6 @@
             setTimeout(() => { window.location.href = `${rawUrl}${sep}update=${Date.now()}`; }, 500);
           };
         } catch (err) {
-          // Jika diblokir CORS saat preview lokal, tampilkan pesan tidak ada update terbaru
           showToast('Tidak ada update terbaru', 'info');
         }
       };
